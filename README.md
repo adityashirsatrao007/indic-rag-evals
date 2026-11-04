@@ -7,6 +7,11 @@ Offline, deterministic, and dependency-free: the core path runs on the Python 3
 standard library only (developed and tested on Python 3.14.7). No API keys, no
 network, no `pip install` required to reproduce every number on this page.
 
+## Part of a set
+
+Four small Indian-language AI evaluation harnesses, each reproducible with no API key:
+[ASR benchmark](https://github.com/adityashirsatrao007/sarvam-asr-benchmark) · [voice-agent regression](https://github.com/adityashirsatrao007/voice-agent-regression) · [document extraction](https://github.com/adityashirsatrao007/sarvam-vision-doc-extract).
+
 ---
 
 ## The 92% problem
