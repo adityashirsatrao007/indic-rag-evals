@@ -12,10 +12,12 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from rageval.metrics import (  # noqa: E402
+    dcg_at_k,
     exact_match,
     evaluate_rankings,
     mean,
     mrr,
+    ndcg_at_k,
     normalize,
     recall_at_k,
     reciprocal_rank,
@@ -182,6 +184,43 @@ class AggregationTests(unittest.TestCase):
         # one side only: the answer metrics would be dropped without a word
         with self.assertRaises(ValueError):
             evaluate_rankings("bm25", [["a"]], [["a"]], predictions=["x"])
+
+
+class NdcgTests(unittest.TestCase):
+    def test_hit_at_rank_one_scores_one(self) -> None:
+        self.assertAlmostEqual(ndcg_at_k(["a", "b"], ["a"], 5), 1.0)
+
+    def test_hit_at_rank_two_is_discounted(self) -> None:
+        # DCG = 1/log2(3); ideal DCG = 1 -> ratio = 1/log2(3)
+        self.assertAlmostEqual(ndcg_at_k(["b", "a"], ["a"], 5), 1 / 1.584962500721156)
+
+    def test_two_gold_documents_use_two_position_ideal(self) -> None:
+        value = ndcg_at_k(["a", "x", "b"], ["a", "b"], 3)
+        ideal = 1.0 + 1 / 1.584962500721156
+        self.assertAlmostEqual(value, (1.0 + 1 / 2.0) / ideal)
+
+    def test_absent_document_is_zero(self) -> None:
+        self.assertEqual(ndcg_at_k(["b", "c"], ["a"], 5), 0.0)
+
+    def test_k_truncates_the_ranking(self) -> None:
+        self.assertEqual(ndcg_at_k(["x", "a"], ["a"], 1), 0.0)
+
+    def test_empty_relevance_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            ndcg_at_k(["a"], [], 5)
+
+    def test_non_positive_k_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            ndcg_at_k(["a"], ["a"], 0)
+
+    def test_dcg_matches_manual_sum(self) -> None:
+        expected = 1.0 + 1 / 1.584962500721156
+        self.assertAlmostEqual(dcg_at_k(["a", "b"], ["a", "b"], 2), expected)
+
+    def test_aggregate_row_includes_ndcg(self) -> None:
+        result = evaluate_rankings("bm25", [["a", "b"], ["x", "a"]], [["a"], ["a"]])
+        self.assertAlmostEqual(result.ndcg[1], 0.5)
+        self.assertIn("ndcg@5", result.row((1, 3, 5)))
 
 
 if __name__ == "__main__":  # pragma: no cover

@@ -16,6 +16,7 @@ from typing import Sequence
 
 from .chunking import Document, load_documents
 from .generation import GENERATORS, generate_answer
+from .indicqa import LANGUAGES, fetch_indicqa
 from .metrics import StrategyMetrics, evaluate_rankings
 from .retrieval import (
     DenseEncoder,
@@ -35,6 +36,9 @@ CSV_FIELDS = (
     "recall@1",
     "recall@3",
     "recall@5",
+    "ndcg@1",
+    "ndcg@3",
+    "ndcg@5",
     "mrr",
     "token_f1",
     "exact_match",
@@ -84,6 +88,9 @@ def _summaries(results: Sequence[StrategyMetrics]) -> tuple[list[str], list[list
         "recall@1",
         "recall@3",
         "recall@5",
+        "ndcg@1",
+        "ndcg@3",
+        "ndcg@5",
         "mrr",
         "token_f1",
         "exact_match",
@@ -176,6 +183,27 @@ def cmd_evaluate(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_fetch_indicqa(args: argparse.Namespace) -> int:
+    langs = [lang.strip() for lang in args.langs.split(",") if lang.strip()]
+    unknown = [lang for lang in langs if lang not in LANGUAGES]
+    if unknown:
+        raise ValueError(
+            f"unknown language(s) {', '.join(unknown)}; choose from {', '.join(LANGUAGES)}"
+        )
+    out_dir = Path(args.out)
+    limit = None if args.limit <= 0 else args.limit
+    documents, questions = fetch_indicqa(
+        out_dir, langs=langs, limit=limit, timeout=args.timeout
+    )
+    print(f"wrote {documents} documents, {questions} questions to {out_dir}")
+    print(
+        "next:  python -m rageval evaluate "
+        f"--docs {out_dir / 'documents'} --qrels {out_dir / 'qa.jsonl'} "
+        f"--out results/indicqa"
+    )
+    return 0
+
+
 def cmd_search(args: argparse.Namespace) -> int:
     documents = load_documents(args.docs)
     strategy = Strategy.parse(args.strategy)
@@ -264,6 +292,7 @@ def _write_report(
         "recall@1",
         "recall@3",
         "recall@5",
+        "ndcg@5",
         "mrr",
         "token_f1",
         "em",
@@ -281,6 +310,7 @@ def _write_report(
                     f"{item.recall[1]:.4f}",
                     f"{item.recall[3]:.4f}",
                     f"{item.recall[5]:.4f}",
+                    f"{item.ndcg[5]:.4f}",
                     f"{item.rr:.4f}",
                     "" if result.token_f1 is None else f"{item.token_f1:.4f}",
                     "" if result.exact_match is None else f"{item.exact:.4f}",
@@ -295,6 +325,9 @@ def _write_report(
             "",
             "- `recall@k` = share of gold documents found in the top *k* hits,",
             "  averaged over all queries; `mrr` = mean of 1/rank of the first hit.",
+            "- `ndcg@k` = DCG@k divided by the best achievable DCG@k with binary",
+            "  relevance, so it rewards finding gold documents *early* as well as",
+            "  finding them at all (Recall@k is flat once a document is in range).",
             "- `token_f1` / `exact_match` compare the generated answer with the",
             "  reference answer after normalising case, whitespace and Devanagari",
             "  punctuation (danda). They are `\"\"` when `--generator none`.",
@@ -363,11 +396,32 @@ def build_parser() -> argparse.ArgumentParser:
     search.add_argument("--show-chunk", action="store_true", help="print the best chunk text")
     search.add_argument("--explain", action="store_true", help="print per-component scores")
     search.set_defaults(func=cmd_search)
+
+    fetch = sub.add_parser(
+        "fetch-indicqa",
+        help="download the CC BY 4.0 IndicQA subset (needs network, once)",
+    )
+    fetch.add_argument("--out", default="data/indicqa", help="output directory")
+    fetch.add_argument("--langs", default="hi,mr", help="comma-separated language codes")
+    fetch.add_argument(
+        "--limit",
+        type=int,
+        default=40,
+        help="questions per language (0 = every answerable question)",
+    )
+    fetch.add_argument("--timeout", type=float, default=60.0, help="per-file timeout (s)")
+    fetch.set_defaults(func=cmd_fetch_indicqa)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Entry point; returns a process exit code (0 = success)."""
+    # Windows consoles default to a legacy code page that cannot encode
+    # Devanagari, so printing search results raised UnicodeEncodeError there.
+    # Reconfiguring keeps the CLI usable outside a UTF-8 terminal.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     try:

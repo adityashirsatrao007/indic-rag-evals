@@ -11,6 +11,7 @@ score as an exact match.
 
 from __future__ import annotations
 
+import math
 import unicodedata
 from collections import Counter
 from dataclasses import dataclass, field
@@ -21,9 +22,11 @@ from .bm25 import is_word_char
 __all__ = [
     "QueryResult",
     "StrategyMetrics",
+    "dcg_at_k",
     "exact_match",
     "mean",
     "mrr",
+    "ndcg_at_k",
     "normalize",
     "recall_at_k",
     "reciprocal_rank",
@@ -130,6 +133,50 @@ def mean(values: Sequence[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+def dcg_at_k(
+    ranked_doc_ids: Sequence[str], relevant_doc_ids: Iterable[str], k: int
+) -> float:
+    """Discounted cumulative gain at *k* with binary relevance.
+
+    A relevant document at rank ``i`` contributes ``1 / log2(i + 1)``, so a
+    single gold document found at rank 1 is worth 1.0 and at rank 5 is worth
+    ``1 / log2(6)``.  Binary relevance matches the qrels format: a document is
+    either labelled relevant or it is not.
+    """
+    relevant = set(relevant_doc_ids)
+    if not relevant:
+        raise ValueError("relevant_doc_ids must not be empty")
+    if k <= 0:
+        raise ValueError("k must be positive")
+    return sum(
+        1.0 / math.log2(position + 1)
+        for position, doc_id in enumerate(ranked_doc_ids[:k], start=1)
+        if doc_id in relevant
+    )
+
+
+def ndcg_at_k(
+    ranked_doc_ids: Sequence[str], relevant_doc_ids: Iterable[str], k: int
+) -> float:
+    """Normalised DCG at *k*: DCG divided by the best possible DCG.
+
+    The ideal ranking places every relevant document first, so the denominator
+    depends only on how many gold documents exist (capped at *k*), never on the
+    retriever's output.  A run that returns nothing therefore scores 0.0
+    instead of passing vacuously.
+    """
+    relevant = list(dict.fromkeys(relevant_doc_ids))
+    if not relevant:
+        raise ValueError("relevant_doc_ids must not be empty")
+    if k <= 0:
+        raise ValueError("k must be positive")
+    ideal = sum(
+        1.0 / math.log2(position + 1)
+        for position in range(1, min(len(relevant), k) + 1)
+    )
+    return dcg_at_k(ranked_doc_ids, relevant, k) / ideal
+
+
 @dataclass
 class QueryResult:
     """Per-query outcome, kept so the report can show a detail table."""
@@ -138,6 +185,7 @@ class QueryResult:
     ranked_doc_ids: tuple[str, ...]
     relevant_doc_ids: tuple[str, ...]
     recall: dict[int, float] = field(default_factory=dict)
+    ndcg: dict[int, float] = field(default_factory=dict)
     rr: float = 0.0
     prediction: str = ""
     token_f1: float = 0.0
@@ -151,6 +199,7 @@ class StrategyMetrics:
     strategy: str
     n_queries: int
     recall: dict[int, float]
+    ndcg: dict[int, float]
     mrr: float
     token_f1: float | None
     exact_match: float | None
@@ -161,6 +210,8 @@ class StrategyMetrics:
         row: dict[str, object] = {"strategy": self.strategy}
         for k in k_values:
             row[f"recall@{k}"] = round(self.recall.get(k, 0.0), 4)
+        for k in k_values:
+            row[f"ndcg@{k}"] = round(self.ndcg.get(k, 0.0), 4)
         row["mrr"] = round(self.mrr, 4)
         row["token_f1"] = (
             round(self.token_f1, 4) if self.token_f1 is not None else ""
@@ -207,6 +258,7 @@ def evaluate_rankings(
         )
         for k in k_values:
             result.recall[k] = recall_at_k(ranked, relevant, k)
+            result.ndcg[k] = ndcg_at_k(ranked, relevant, k)
         result.rr = reciprocal_rank(ranked, relevant)
         per_query.append(result)
 
@@ -227,10 +279,15 @@ def evaluate_rankings(
         k: mean([r.recall[k] for r in per_query]) if per_query else 0.0
         for k in k_values
     }
+    ndcg_agg = {
+        k: mean([r.ndcg[k] for r in per_query]) if per_query else 0.0
+        for k in k_values
+    }
     return StrategyMetrics(
         strategy=strategy,
         n_queries=len(per_query),
         recall=recall_agg,
+        ndcg=ndcg_agg,
         mrr=mean([r.rr for r in per_query]),
         token_f1=mean([r.token_f1 for r in per_query]) if answer_scores else None,
         exact_match=mean([r.exact for r in per_query]) if answer_scores else None,

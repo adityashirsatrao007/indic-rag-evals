@@ -1,0 +1,240 @@
+{"id": "indicqa-hi-q000", "question": "\"नेपाल ने एक अच्छा दोस्त खो दिया है\" यह बात किसने कही थी?", "relevant_doc_ids": ["indicqa-hi-000"], "answer": "नेपाली प्रधानमंत्री सुशील कोइराला"}
+{"id": "indicqa-hi-q001", "question": "कलाम की मृत्यु पर शोक व्यक्त करते हुए किस सरकार ने श्रद्धांजलि में 1000 मक्खन के दीपक भेंट किए थे?", "relevant_doc_ids": ["indicqa-hi-000"], "answer": "भूटान सरकार"}
+{"id": "indicqa-hi-q002", "question": "जब ए.पी.जे. अब्दुल कलाम की मृत्यु हुई थी उस समय श्रीलंका के राष्ट्रपति कौन थे ?", "relevant_doc_ids": ["indicqa-hi-000"], "answer": "मैत्रिपाला सिरिसेना"}
+{"id": "indicqa-hi-q003", "question": "नाना साहब के पिता कौन थे ?", "relevant_doc_ids": ["indicqa-hi-001"], "answer": "माधवनारायण राव"}
+{"id": "indicqa-hi-q004", "question": "बाजीराव द्वितीय की मृत्यु कब हुई थी ?", "relevant_doc_ids": ["indicqa-hi-001"], "answer": "जनवरी 28 सन् 1851"}
+{"id": "indicqa-hi-q005", "question": "बाजीराव द्वितीय के बाद पेशवा की उपाधि किसने संभाली थी ?", "relevant_doc_ids": ["indicqa-hi-001"], "answer": "नानाराव"}
+{"id": "indicqa-hi-q006", "question": "नाना साहब का जन्म किस वर्ष हुआ था ?", "relevant_doc_ids": ["indicqa-hi-001"], "answer": "1824"}
+{"id": "indicqa-hi-q007", "question": "एमओएम ने मंगल के गुरुत्वाकर्षण क्षेत्र में प्रवेश  कब किया था?", "relevant_doc_ids": ["indicqa-hi-002"], "answer": "22 सितंबर 2014"}
+{"id": "indicqa-hi-q008", "question": "मंगलयान को कितने बजे मार्स ट्रांसफर ट्रैजेक्टरी में इंजेक्ट किया गया था?", "relevant_doc_ids": ["indicqa-hi-002"], "answer": "00:49 बजे"}
+{"id": "indicqa-hi-q009", "question": "मंगलयान को सफलतापूर्वक मंगल की कक्षा में इंजेक्ट कब कर दिया गया था?", "relevant_doc_ids": ["indicqa-hi-002"], "answer": "1 दिसंबर"}
+{"id": "indicqa-hi-q010", "question": "पुर्तगाली नाविक वास्को डी गामा ने केप का स्कोर किस वर्ष बनाया था ?", "relevant_doc_ids": ["indicqa-hi-003"], "answer": "1497"}
+{"id": "indicqa-hi-q011", "question": "पश्चिमी नाविकों ने समुद्र पार करने के लिए किसका का इस्तेमाल किया था ?", "relevant_doc_ids": ["indicqa-hi-003"], "answer": "मानसून"}
+{"id": "indicqa-hi-q012", "question": "मध्य हिंद महासागर क्षेत्र में एकमात्र द्वीप का नाम क्या था ?", "relevant_doc_ids": ["indicqa-hi-003"], "answer": "मालदीव"}
+{"id": "indicqa-hi-q013", "question": "दक्षिणी भारत के चेरों, चोल और पांड्यों के साथ रोमन मिस्र और तमिल साम्राज्यों का व्यापारिक संबंध किस शताब्दी में अत्यधिक था ?", "relevant_doc_ids": ["indicqa-hi-003"], "answer": "1 और 2 शताब्दी"}
+{"id": "indicqa-hi-q014", "question": "अफ्रीका और भारत विभिन्न वाणिज्यिक बंदरगाहों के साथ माल का व्यापार किस शताब्दी से किया करते थे ?", "relevant_doc_ids": ["indicqa-hi-003"], "answer": "1 सीई"}
+{"id": "indicqa-hi-q015", "question": "राष्ट्रपाल ने किस क्षेत्र को अपनी राजधानी बनाई थी ?", "relevant_doc_ids": ["indicqa-hi-004"], "answer": "पैठन अथवा प्रतिष्ठान"}
+{"id": "indicqa-hi-q016", "question": "पांडुका को पुराणों में क्या कहा गया है ?", "relevant_doc_ids": ["indicqa-hi-004"], "answer": "सहल्य अथवा सहलिन"}
+{"id": "indicqa-hi-q017", "question": "पांडुगती के पिता कौन थे ?", "relevant_doc_ids": ["indicqa-hi-004"], "answer": "आनंद राज"}
+{"id": "indicqa-hi-q018", "question": "नंदराज महापद्मनन्द के बड़े पुत्र कौन थे ?", "relevant_doc_ids": ["indicqa-hi-004"], "answer": "पंडुक"}
+{"id": "indicqa-hi-q019", "question": "मथुरा सुकेत स्थल और मंडी की सेना का जनक किसे कहा जाता है ?", "relevant_doc_ids": ["indicqa-hi-004"], "answer": "राजा वीरसेन"}
+{"id": "indicqa-hi-q020", "question": "मनष्य धर्म के लिए नहीं बल्कि धर्म मनुष्य के लिए है यह किसका मानना था ?", "relevant_doc_ids": ["indicqa-hi-005"], "answer": "आम्बेडकर"}
+{"id": "indicqa-hi-q021", "question": "मैं एक अछूत हिंदू के रूप में पैदा हुआ था, मैं एक हिंदू के रूप में कभी नहीं मरूंगा, अंबेडकर ने यह घोषणा कब की थी ?", "relevant_doc_ids": ["indicqa-hi-005"], "answer": "13 अक्टूबर 1935"}
+{"id": "indicqa-hi-q022", "question": "भारतीय संविधान कब लागू हुआ था?", "relevant_doc_ids": ["indicqa-hi-006"], "answer": "1950"}
+{"id": "indicqa-hi-q023", "question": "उत्तर प्रदेश के पहले मुख्यमंत्री कौन थे ?", "relevant_doc_ids": ["indicqa-hi-006"], "answer": "गोविंद वल्लभ पंत"}
+{"id": "indicqa-hi-q024", "question": "किन दो पहाड़ी क्षेत्रों को मिलाकर उत्तरांचल राज्य बनाया गया था?", "relevant_doc_ids": ["indicqa-hi-006"], "answer": "गढ़वाल और कुमाऊँ"}
+{"id": "indicqa-hi-q025", "question": "झांसी की रानी कौन थी?", "relevant_doc_ids": ["indicqa-hi-006"], "answer": "लक्ष्मीबाई"}
+{"id": "indicqa-hi-q026", "question": "लखनऊ विश्वविद्यालय की स्थापना किस वर्ष की गई थी ?", "relevant_doc_ids": ["indicqa-hi-006"], "answer": "1921"}
+{"id": "indicqa-hi-q027", "question": "ब्रिटिश भारतीय सेना को कितने भागों में विभाजित किया गया था?", "relevant_doc_ids": ["indicqa-hi-007"], "answer": "2 भागों"}
+{"id": "indicqa-hi-q028", "question": "वर्ष 1948 में भारत के उप प्रधान मंत्री कौन थे?", "relevant_doc_ids": ["indicqa-hi-007"], "answer": "सरदार बल्लभ भाई पटेल"}
+{"id": "indicqa-hi-q029", "question": "भारत को स्वतंत्रता किस वर्ष मिली थी?", "relevant_doc_ids": ["indicqa-hi-007"], "answer": "1947"}
+{"id": "indicqa-hi-q030", "question": "कश्मीर विलय के संधिपत्र पर हस्ताक्षर करने के बाद  भारतीय सेना को आक्रमणकारियों से लड़ने के लिए कहां भेजा गया था?", "relevant_doc_ids": ["indicqa-hi-007"], "answer": "श्रीनगर"}
+{"id": "indicqa-hi-q031", "question": "लेह और कारगिल किस प्रदेश की राजधानी हैं?", "relevant_doc_ids": ["indicqa-hi-008"], "answer": "लद्दाख"}
+{"id": "indicqa-hi-q032", "question": "जम्मू और आजाद कश्मीर किस रेंज के बाहर स्थित है?", "relevant_doc_ids": ["indicqa-hi-008"], "answer": "पीर पंजाल रेंज"}
+{"id": "indicqa-hi-q033", "question": "चीनी सैनिक लद्दाख के उत्तर-पूर्वी भाग में किस वर्ष प्रवेश किए थे ?", "relevant_doc_ids": ["indicqa-hi-008"], "answer": "1950"}
+{"id": "indicqa-hi-q034", "question": "पाकिस्तान सॉल्टोरो रिज के किस भाग को नियंत्रित करता है?", "relevant_doc_ids": ["indicqa-hi-008"], "answer": "दक्षिण-पश्चिम"}
+{"id": "indicqa-hi-q035", "question": "अक्साई चीन पर्वत की ऊंचाई कितनी है?", "relevant_doc_ids": ["indicqa-hi-008"], "answer": "5,000 मीटर"}
+{"id": "indicqa-hi-q036", "question": "एसएलवी -3 की पहली प्रायोगिक उड़ान कब हुई थी?", "relevant_doc_ids": ["indicqa-hi-009"], "answer": "अगस्त 1979"}
+{"id": "indicqa-hi-q037", "question": "भारत ने  सेटलाइट लांच व्हीकल 3 पर अनुसंधान करना किस वर्ष से किया गया था?", "relevant_doc_ids": ["indicqa-hi-009"], "answer": "1980"}
+{"id": "indicqa-hi-q038", "question": "भारत के सेटलाइट लांच व्हीकल परियोजना का नेतृत्व किसने किया था?", "relevant_doc_ids": ["indicqa-hi-009"], "answer": "एपीजे अब्दुल कलाम"}
+{"id": "indicqa-hi-q039", "question": "भारत ने खुद का प्रक्षेपण वाहन कार्यक्रम कब शुरू किया था?", "relevant_doc_ids": ["indicqa-hi-009"], "answer": "1960 और 1970"}
+{"id": "indicqa-hi-q040", "question": "भारत का दूसरा परमाणु परीक्षण कहां हुआ था?", "relevant_doc_ids": ["indicqa-hi-010"], "answer": "पोखरण"}
+{"id": "indicqa-hi-q041", "question": "भारत वर्ष 1980 में अंतरिक्ष से जुड़े किस क्लब का सदस्य बना था?", "relevant_doc_ids": ["indicqa-hi-010"], "answer": "अंतर्राष्ट्रीय अंतरिक्ष क्लब"}
+{"id": "indicqa-hi-q042", "question": "अब्दुल कलाम किस वर्ष में  भारतीय अंतरिक्ष अनुसंधान संगठन में शामिल हुए थे?", "relevant_doc_ids": ["indicqa-hi-010"], "answer": "1972"}
+{"id": "indicqa-hi-q043", "question": "रोहिणी उपग्रह को किस वर्ष में लॉन्च किया गया था?", "relevant_doc_ids": ["indicqa-hi-010"], "answer": "1980"}
+{"id": "indicqa-hi-q044", "question": "भारतीय और चीनी सेनाओं के बीच विभाजन रेखा को किस नाम से जाना जाता है ?", "relevant_doc_ids": ["indicqa-hi-011"], "answer": "वास्तविक नियंत्रण रेखा"}
+{"id": "indicqa-hi-q045", "question": "कारगिल का युद्ध कब हुआ था ?", "relevant_doc_ids": ["indicqa-hi-011"], "answer": "1999 में"}
+{"id": "indicqa-hi-q046", "question": "हेंडरसन ब्रूक्स समिति ने भारतीय सेना का चीनी सेना से हार जाने का प्रमुख कारण किसे बताया था ?", "relevant_doc_ids": ["indicqa-hi-011"], "answer": "भारतीय सशस्त्र बलों"}
+{"id": "indicqa-hi-q047", "question": "भारत और पाकिस्तान के युद्ध के समय भारत के प्रधानमंत्री कौन थे ?", "relevant_doc_ids": ["indicqa-hi-011"], "answer": "लाल बहादुर शास्त्री"}
+{"id": "indicqa-hi-q048", "question": "भारतीय सेना के खराब प्रदर्शन के कारणों को निर्धारित करने के लिए किस समिति का गठन किया गया था ?", "relevant_doc_ids": ["indicqa-hi-011"], "answer": "हेंडरसन ब्रूक्स समिति"}
+{"id": "indicqa-hi-q049", "question": "न्यूजीलैंड की संसद में सबसे पहले दिवाली का आधिकारिक रूप से आयोजन किस वर्ष किया गया था?", "relevant_doc_ids": ["indicqa-hi-012"], "answer": "2003"}
+{"id": "indicqa-hi-q050", "question": "संयुक्त राज्य कांग्रेस द्वारा दिवाली को आधिकारिक दर्जा कब दिया गया?", "relevant_doc_ids": ["indicqa-hi-012"], "answer": "2007"}
+{"id": "indicqa-hi-q051", "question": "अमेरिका के किस शहर ने सबसे पहले आधिकारिक रूप से दिवाली को प्रायोजित किया था?", "relevant_doc_ids": ["indicqa-hi-012"], "answer": "सैन एन्टोनियो"}
+{"id": "indicqa-hi-q052", "question": "संयुक्त राज्य अमेरिका में लगभग कितने हिंदू हैं?", "relevant_doc_ids": ["indicqa-hi-012"], "answer": "3 लाख"}
+{"id": "indicqa-hi-q053", "question": "व्हाइट हाउस में पहली बार दिवाली कब मनाई गई थी?", "relevant_doc_ids": ["indicqa-hi-012"], "answer": "2003 में"}
+{"id": "indicqa-hi-q054", "question": "मंगलयान को कहाँ से लॉन्च किया गया था ?", "relevant_doc_ids": ["indicqa-hi-013"], "answer": "सतीश धवन अन्तरिक्ष केन्द्र"}
+{"id": "indicqa-hi-q055", "question": "इसरो के मंगलयान प्रोजेक्ट को भारत सरकार ने मंजूरी कब दी थी?", "relevant_doc_ids": ["indicqa-hi-013"], "answer": "3 अगस्त 2012"}
+{"id": "indicqa-hi-q056", "question": "मंगलयान को कब लॉन्च किया गया था?", "relevant_doc_ids": ["indicqa-hi-013"], "answer": "5 नवम्बर 2013"}
+{"id": "indicqa-hi-q057", "question": "ब्रिटिश सरकार ने दिल्ली को अपनी राजधानी कब बनाई थी ?", "relevant_doc_ids": ["indicqa-hi-014"], "answer": "१९११"}
+{"id": "indicqa-hi-q058", "question": "नजफगढ़ झील का आकार कितना था ?", "relevant_doc_ids": ["indicqa-hi-014"], "answer": "२२० वर्ग किलोमीटर"}
+{"id": "indicqa-hi-q059", "question": "दिल्ली में मानसून के आगमन की औसत तिथि क्या है ?", "relevant_doc_ids": ["indicqa-hi-014"], "answer": "२९ जून"}
+{"id": "indicqa-hi-q060", "question": "साहिबी नदी को पहले क्या कहा जाता था ?", "relevant_doc_ids": ["indicqa-hi-014"], "answer": "रोहिणी"}
+{"id": "indicqa-hi-q061", "question": "वर्ष 1991 से 2001 तक दिल्ली की जनसंख्या कितनी थी?", "relevant_doc_ids": ["indicqa-hi-014"], "answer": "१ करोड़ ३८ लाख"}
+{"id": "indicqa-hi-q062", "question": "वर्ष 1807 में अंग्रेज द्वारा किए गए सर्वेक्षण के आधार पर दिल्ली में बहने वाली धाराएं किस नदी को दर्शाती है ?", "relevant_doc_ids": ["indicqa-hi-014"], "answer": "यमुना"}
+{"id": "indicqa-hi-q063", "question": "\"मोदी ने गुनाह किया है तो फांसी दो\" यह बात किसने कही थी?", "relevant_doc_ids": ["indicqa-hi-015"], "answer": "मोदी"}
+{"id": "indicqa-hi-q064", "question": "रामचंद्रन रिपोर्ट की आलोचना किसने की थी?", "relevant_doc_ids": ["indicqa-hi-015"], "answer": "एस०आई०टी०"}
+{"id": "indicqa-hi-q065", "question": "गुजरात में सांप्रदायिक दंगों कब हुए थे?", "relevant_doc_ids": ["indicqa-hi-015"], "answer": "2002"}
+{"id": "indicqa-hi-q066", "question": "7 मई 2012 को सुप्रीम कोर्ट द्वारा नियुक्त विशेष न्यायाधीश कौन थे?", "relevant_doc_ids": ["indicqa-hi-015"], "answer": "राजू रामचन्द्रन"}
+{"id": "indicqa-hi-q067", "question": "रोहिणी आरएसडी -1 कब लॉन्च किया गया था ?", "relevant_doc_ids": ["indicqa-hi-016"], "answer": "19 अप्रैल 1975"}
+{"id": "indicqa-hi-q068", "question": "सतीश धवन अंतरिक्ष केंद्र कहां स्थित है ?", "relevant_doc_ids": ["indicqa-hi-016"], "answer": "श्रीहरिकोटा"}
+{"id": "indicqa-hi-q069", "question": "भारत ने रिसत-2 बी किस वर्ष लॉन्च किया था ?", "relevant_doc_ids": ["indicqa-hi-016"], "answer": "2009"}
+{"id": "indicqa-hi-q070", "question": "सिक्किम की सबसे ऊंची चोटी का क्या नाम है ?", "relevant_doc_ids": ["indicqa-hi-017"], "answer": "कंचनजंगा"}
+{"id": "indicqa-hi-q071", "question": "सिक्किम में पर्वत चोटियों की संख्या कितनी है ?", "relevant_doc_ids": ["indicqa-hi-017"], "answer": "अट्‌ठाइस पर्वत चोटियाँ"}
+{"id": "indicqa-hi-q072", "question": "सिक्किम की जीवन रेखा के रूप में किसे जाना जाता है ?", "relevant_doc_ids": ["indicqa-hi-017"], "answer": "टीस्ता"}
+{"id": "indicqa-hi-q073", "question": "सिक्किम की अधिकांश भूमि किससे ढकी हुई है ?", "relevant_doc_ids": ["indicqa-hi-017"], "answer": "केम्ब्रिया-पूर्व(Precambrian) चट्टानों"}
+{"id": "indicqa-hi-q074", "question": "हिंदुओं को अपने कंधों और बाहों पर भेदभाव का बैज लगाने के लिए मजबूर किसने किया था?", "relevant_doc_ids": ["indicqa-hi-018"], "answer": "सिपहसालार हुसैन खान तुक्रिया"}
+{"id": "indicqa-hi-q075", "question": "अकबर का संबंध किस धर्म से था?", "relevant_doc_ids": ["indicqa-hi-018"], "answer": "मुसलमान"}
+{"id": "indicqa-hi-q076", "question": "वर्ष 1542 से 1605 तक दिल्ली का राजा कौन था?", "relevant_doc_ids": ["indicqa-hi-018"], "answer": "अकबर"}
+{"id": "indicqa-hi-q077", "question": "प्रयागराज का नाम इलाहाबाद किस वर्ष किया गया था?", "relevant_doc_ids": ["indicqa-hi-018"], "answer": "१५८३"}
+{"id": "indicqa-hi-q078", "question": "अकबर के पिता का क्या नाम था?", "relevant_doc_ids": ["indicqa-hi-019"], "answer": "हुमायूँ"}
+{"id": "indicqa-hi-q079", "question": "हुमायूँ की पत्नी का क्या नाम था?", "relevant_doc_ids": ["indicqa-hi-019"], "answer": "हमीदा बानो बेगम"}
+{"id": "indicqa-hi-q080", "question": "अकबर का दूसरा नाम क्या था?", "relevant_doc_ids": ["indicqa-hi-019"], "answer": "बदरुद्दीन मोहम्मद अकबर"}
+{"id": "indicqa-hi-q081", "question": "अकबर का जन्म कब हुआ था?", "relevant_doc_ids": ["indicqa-hi-019"], "answer": "२३ नवंबर, १५४२"}
+{"id": "indicqa-hi-q082", "question": "हुमायूँ के बेटे का क्या नाम था ?", "relevant_doc_ids": ["indicqa-hi-019"], "answer": "अकबर"}
+{"id": "indicqa-hi-q083", "question": "अकबर की अनुमति के बिना बंगाल में मंदिर का निर्माण किसने शुरू किया था ?", "relevant_doc_ids": ["indicqa-hi-020"], "answer": "राजा मानसिंह"}
+{"id": "indicqa-hi-q084", "question": "दीन-ए-इलाही संप्रदाय की शुरुआत किस वर्ष की गई थी ?", "relevant_doc_ids": ["indicqa-hi-020"], "answer": "१५८२"}
+{"id": "indicqa-hi-q085", "question": "अकबर के दरबार में विभिन्न धार्मिक नेताओं और उपदेशकों के साथ धार्मिक चर्चा करने वाले स्थान को क्या कहा जाता था ?", "relevant_doc_ids": ["indicqa-hi-020"], "answer": "इबादत-खाना"}
+{"id": "indicqa-hi-q086", "question": "अकाल तख्त को कब बनाया गया था ?", "relevant_doc_ids": ["indicqa-hi-021"], "answer": "सन 1606"}
+{"id": "indicqa-hi-q087", "question": "अकाल तख्त के दर्शन करने के बाद भक्त कतारों में किस मंदिर में प्रवेश करते हैं ?", "relevant_doc_ids": ["indicqa-hi-021"], "answer": "स्वर्ण मंदिर"}
+{"id": "indicqa-hi-q088", "question": "झील को कितने साल के अंतराल में साफ किया जाता है ?", "relevant_doc_ids": ["indicqa-hi-021"], "answer": "पांच से दस साल"}
+{"id": "indicqa-hi-q089", "question": "दिल्ली में वार्षिक पुस्तक मेला कहाँ आयोजित किया जाता है ?", "relevant_doc_ids": ["indicqa-hi-022"], "answer": "प्रगति मैदान"}
+{"id": "indicqa-hi-q090", "question": "दुनिया का दूसरा सबसे बड़ा पुस्तक मेला किस शहर में हुआ है ?", "relevant_doc_ids": ["indicqa-hi-022"], "answer": "दिल्ली"}
+{"id": "indicqa-hi-q091", "question": "एशिया का सबसे बड़ा ऑटो शो कहाँ होता है ?", "relevant_doc_ids": ["indicqa-hi-022"], "answer": "दिल्ली"}
+{"id": "indicqa-hi-q092", "question": "दुनिया का दूसरा सबसे बड़ा पुस्तक मेले में कितने देशों ने भाग लिया था ?", "relevant_doc_ids": ["indicqa-hi-022"], "answer": "२३ राष्ट्र"}
+{"id": "indicqa-hi-q093", "question": "तुर्की के निदेशालय के धार्मिक मामलों के मंत्रालय के प्रमुख नेता  कौन थे ?", "relevant_doc_ids": ["indicqa-hi-023"], "answer": "अली बर्दाकोग्लू"}
+{"id": "indicqa-hi-q094", "question": "मलेशिया की सर्वोच्च इस्लामी समिति ने योग का अभ्यास करने वाले मुसलमानों के खिलाफ फतवा कब जारी किया था ?", "relevant_doc_ids": ["indicqa-hi-023"], "answer": "2008 में"}
+{"id": "indicqa-hi-q095", "question": "आचार्य कुंडकुंड ने योग भक्ति का वर्णन किस रूप में किया है ?", "relevant_doc_ids": ["indicqa-hi-023"], "answer": "भक्ति के सर्वोच्च रूप"}
+{"id": "indicqa-hi-q096", "question": "11वीं शताब्दी में  प्राचीन भारतीय योग पाठ अमृतकुंड को किस भाषा में अनुवाद किया गया था ?", "relevant_doc_ids": ["indicqa-hi-023"], "answer": "अरबी और फारसी"}
+{"id": "indicqa-hi-q097", "question": "कैप्टन फिदेल्गो अपने सैन्य कर्मियों के साथ सिलवासा से कहाँ चले गए ?", "relevant_doc_ids": ["indicqa-hi-024"], "answer": "खान्वेल"}
+{"id": "indicqa-hi-q098", "question": "सिलवासा को आजादी कब मिली थी ?", "relevant_doc_ids": ["indicqa-hi-024"], "answer": "2 अगस्त 1954"}
+{"id": "indicqa-hi-q099", "question": "जब भारत ने गोवा को मुक्त किया तब किस व्यक्ति को एक दिन के लिए राज्य का प्रमुख बनाया गया था ?", "relevant_doc_ids": ["indicqa-hi-024"], "answer": "श्री बदलानी"}
+{"id": "indicqa-hi-q100", "question": "दादरा और नगर हवेली का सबसे गर्म महीना कौन सा होता है ?", "relevant_doc_ids": ["indicqa-hi-024"], "answer": "मई"}
+{"id": "indicqa-hi-q101", "question": "लंदन में दूसरा राउंड टेबल सम्मेलन किस वर्ष हुआ था?", "relevant_doc_ids": ["indicqa-hi-025"], "answer": "1931"}
+{"id": "indicqa-hi-q102", "question": "लन्दन में शोषित वर्गों का सम्मेलन कब हुआ था?", "relevant_doc_ids": ["indicqa-hi-025"], "answer": "8 अगस्त, 1930"}
+{"id": "indicqa-hi-q103", "question": "जाति व्यवस्था के उन्मूलन के प्रति राजनीतिक दलों की उदासीनता की आलोचना किस नेता ने की थी?", "relevant_doc_ids": ["indicqa-hi-025"], "answer": "भीमराव आम्बेडकर"}
+{"id": "indicqa-hi-q104", "question": "देवी भागवत पुराण में अहिल्या को कितने दर्जे की देवी माना गया है ?", "relevant_doc_ids": ["indicqa-hi-026"], "answer": "द्वितीय कोटि"}
+{"id": "indicqa-hi-q105", "question": "हिन्दू पत्नियाँ सुबह की प्रार्थना में किसे याद करती है ?", "relevant_doc_ids": ["indicqa-hi-026"], "answer": "पंचकन्याओं"}
+{"id": "indicqa-hi-q106", "question": "पंच कन्या: द फाइव वर्जिन्स ऑफ इंडियन एपिक्स के लेखक कौन है ?", "relevant_doc_ids": ["indicqa-hi-026"], "answer": "भट्टाचार्य"}
+{"id": "indicqa-hi-q107", "question": "अम्बेडकर के राज गृह के निजी पुस्तकालय में कितनी किताबें थीं?", "relevant_doc_ids": ["indicqa-hi-027"], "answer": "50,000 से अधिक"}
+{"id": "indicqa-hi-q108", "question": "अम्बेडकर ने अपना राजनीतिक जीवन कब शुरू किया था?", "relevant_doc_ids": ["indicqa-hi-027"], "answer": "1926"}
+{"id": "indicqa-hi-q109", "question": "स्वतंत्र लेबर पार्टी की स्थापना कब की गई थी?", "relevant_doc_ids": ["indicqa-hi-027"], "answer": "1936"}
+{"id": "indicqa-hi-q110", "question": "अम्बेडकर को सरकारी लॉ कॉलेज का प्रधानाचार्य कब नियुक्त किया गया था?", "relevant_doc_ids": ["indicqa-hi-027"], "answer": "13 अक्टूबर 1935"}
+{"id": "indicqa-hi-q111", "question": "अम्बेडकर की पत्नी का क्या नाम था?", "relevant_doc_ids": ["indicqa-hi-027"], "answer": "रमाबाई"}
+{"id": "indicqa-hi-q112", "question": "छात्र दिवस कब मनाया जाता है?", "relevant_doc_ids": ["indicqa-hi-028"], "answer": "७ नवंबर"}
+{"id": "indicqa-hi-q113", "question": "अम्बेडकर ने अंग्रेजी की पहली कक्षा में कब प्रवेश लिया था?", "relevant_doc_ids": ["indicqa-hi-028"], "answer": "७ नवंबर १९००"}
+{"id": "indicqa-hi-q114", "question": "अम्बेडकर का परिवार मुंबई किस वर्ष गया था?", "relevant_doc_ids": ["indicqa-hi-028"], "answer": "1897"}
+{"id": "indicqa-hi-q115", "question": "अम्बेडकर ने एमए की परीक्षा किस वर्ष पास की थी?", "relevant_doc_ids": ["indicqa-hi-028"], "answer": "जून 1915"}
+{"id": "indicqa-hi-q116", "question": "किस राज्य का व्यंजन सभी भारतीय व्यंजनों में सबसे मसालेदार के रूप में जाना जाता है?", "relevant_doc_ids": ["indicqa-hi-029"], "answer": "आन्ध्र प्रदेश"}
+{"id": "indicqa-hi-q117", "question": "गुंटूर शहर के पास अमरावती में कौन सा संग्रहालय है?", "relevant_doc_ids": ["indicqa-hi-029"], "answer": "पुरातत्व संग्रहालय"}
+{"id": "indicqa-hi-q118", "question": "अचार और चटनी को तेलेगु में क्या कहते है ?", "relevant_doc_ids": ["indicqa-hi-029"], "answer": "पच्चडी"}
+{"id": "indicqa-hi-q119", "question": "प्राचीन दार्शनिक सिद्धांत के अनुसार, दुनिया की सभी भौतिक वस्तुएं कितने तत्वों से बनी हैं ?", "relevant_doc_ids": ["indicqa-hi-030"], "answer": "पांच"}
+{"id": "indicqa-mr-q000", "question": "चांद्रयान १ हे कुठल्या संस्थेचे चंद्रावर पहिले मोहीम आहे?", "relevant_doc_ids": ["indicqa-mr-000"], "answer": "इस्रोने"}
+{"id": "indicqa-mr-q001", "question": "कोणती भारताची चंद्रावर पहिली मोहीम होती?", "relevant_doc_ids": ["indicqa-mr-000"], "answer": "चांद्रयान १"}
+{"id": "indicqa-mr-q002", "question": "कोणत्या रोजी एका अंतराळयानाने चंद्राच्या कक्षेत यशस्वीरित्या प्रवेश केला?", "relevant_doc_ids": ["indicqa-mr-000"], "answer": "एक चांद्रयान"}
+{"id": "indicqa-mr-q003", "question": "८ नोव्हेंबर २००८ रोजी कोणी चंद्राच्या कक्षेत यशस्वीरित्या प्रवेश केला?", "relevant_doc_ids": ["indicqa-mr-000"], "answer": "चांद्रयान १"}
+{"id": "indicqa-mr-q004", "question": "कोणत्या राज्याच्या निर्मितीपासून स्वतंत्र तेलंगणा राज्यासाठी आंदोलन सुरू आहे?", "relevant_doc_ids": ["indicqa-mr-001"], "answer": "आंध्रप्रदेश"}
+{"id": "indicqa-mr-q005", "question": "बहामनी साम्राज्यातून बंड कधी झाले आणि गोलकोंडा किल्ल्यात कुतुबशाहीची स्थापना झाली?", "relevant_doc_ids": ["indicqa-mr-001"], "answer": "इ. स. १५१२ मध्ये"}
+{"id": "indicqa-mr-q006", "question": "हैदराबाद राज्य भारतीय संघराज्यात कधी समाविष्ट झाले?", "relevant_doc_ids": ["indicqa-mr-001"], "answer": "१७ सप्टेंबर इ. स. १९४८ ला"}
+{"id": "indicqa-mr-q007", "question": "कोणत्या राज्याला भारतीय संघराज्यात समाविष्ट करण्यात आले?", "relevant_doc_ids": ["indicqa-mr-001"], "answer": "हैद्राबाद संस्थान"}
+{"id": "indicqa-mr-q008", "question": "औरंगजेब कधी मरण पावला?", "relevant_doc_ids": ["indicqa-mr-001"], "answer": "इ. स. १७०७ मध्ये"}
+{"id": "indicqa-mr-q009", "question": "1947 मध्ये भारताच्या स्वातंत्र्यानंतर हैदराबाद राज्य भारताबाहेर ठेवण्याचा प्रयत्न कोणी केला?", "relevant_doc_ids": ["indicqa-mr-001"], "answer": "निजामाने"}
+{"id": "indicqa-mr-q010", "question": "मुघल सम्राट कोण होता?", "relevant_doc_ids": ["indicqa-mr-002"], "answer": "अकबर"}
+{"id": "indicqa-mr-q011", "question": "वडिल उदयसिंह यांच्या इच्छेविरुद्ध राजा होण्यास कोण तयार नव्हते?", "relevant_doc_ids": ["indicqa-mr-002"], "answer": "प्रताप"}
+{"id": "indicqa-mr-q012", "question": "उदयसिंह ने उदयपूर शहराची स्थापना कधी केली?", "relevant_doc_ids": ["indicqa-mr-002"], "answer": "१५५९ मध्ये"}
+{"id": "indicqa-mr-q013", "question": "उदयपूर शहराची स्थापना कोणी केली?", "relevant_doc_ids": ["indicqa-mr-002"], "answer": "उदयसिंह"}
+{"id": "indicqa-mr-q014", "question": "हळदीघाटीची लढाई प्रतापसिंह आणि अकबर यांच्या सैन्यात कधी झाली?", "relevant_doc_ids": ["indicqa-mr-002"], "answer": "१ जून १५७६ रोजी"}
+{"id": "indicqa-mr-q015", "question": "स्थिर, सुरक्षित, समृद्ध आणि सुसंस्कृत राज्य निर्माण करण्यासाठी कोणी प्रयत्न केले?", "relevant_doc_ids": ["indicqa-mr-003"], "answer": "राणी लक्ष्मीबाईंनी"}
+{"id": "indicqa-mr-q016", "question": "झाशीमध्ये अशीच दंगल कधी झाली?", "relevant_doc_ids": ["indicqa-mr-003"], "answer": "५ जून, १८५७ ला"}
+{"id": "indicqa-mr-q017", "question": "कोण त्याच्या सैन्यासह झाशीला पोहोचले?", "relevant_doc_ids": ["indicqa-mr-003"], "answer": "सर ह्यू"}
+{"id": "indicqa-mr-q018", "question": "सर ह्यूझ आपल्या सैन्यासह झाशीला कधी आले?", "relevant_doc_ids": ["indicqa-mr-003"], "answer": "२१ मार्च, इ. स. १८५८"}
+{"id": "indicqa-mr-q019", "question": "तत्सम दंगल कुठे झाली?", "relevant_doc_ids": ["indicqa-mr-003"], "answer": "झाशीतही"}
+{"id": "indicqa-mr-q020", "question": "१९२० मध्ये त्यांच्या मृत्यूनंतर ते कोणत्या विधानसभेचे प्रमुख नेते बनले?", "relevant_doc_ids": ["indicqa-mr-004"], "answer": "लोकमान्य टिळकांचा"}
+{"id": "indicqa-mr-q021", "question": "तेव्हा भारतीय राष्ट्रीय काँग्रेसचे प्रमुख नेते कोण होते?", "relevant_doc_ids": ["indicqa-mr-004"], "answer": "गोपाळ कृष्ण गोखले"}
+{"id": "indicqa-mr-q022", "question": "गांधी कोणत्या वर्षी भारतात परतले?", "relevant_doc_ids": ["indicqa-mr-004"], "answer": "इ. स. १९१५मध्ये"}
+{"id": "indicqa-mr-q023", "question": "आजही ते कोणाचे राजकीय गुरु म्हणून ओळखले जातात?", "relevant_doc_ids": ["indicqa-mr-004"], "answer": "गांधीजींचे"}
+{"id": "indicqa-mr-q024", "question": "डॉ.बाबासाहेब आंबेडकरांनी गांधींच्या विधानाला कोणते  विधान म्हटले?", "relevant_doc_ids": ["indicqa-mr-005"], "answer": "गैरजबाबदार व्यक्तीचे विधान"}
+{"id": "indicqa-mr-q025", "question": "त्यांनी गोलमेज परिषदांमध्ये दलितांना कोणते अधिकार असावेत आणि भारताला ब्रिटिशांपासून स्वातंत्र्य मिळावे अशी मागणी केली?", "relevant_doc_ids": ["indicqa-mr-005"], "answer": "राजकीय हक्क"}
+{"id": "indicqa-mr-q026", "question": "काँग्रेसपासून कोणी दूर राहिले पाहिजे?", "relevant_doc_ids": ["indicqa-mr-005"], "answer": "काँग्रेस पक्षापासून"}
+{"id": "indicqa-mr-q027", "question": "तीनही गोलमेज परिषदेत दलित आणि अस्पृश्यांचे प्रतिनिधी म्हणून कोणाची उपस्थिती होती?", "relevant_doc_ids": ["indicqa-mr-005"], "answer": "डॉ. बाबासाहेब आंबेडकर"}
+{"id": "indicqa-mr-q028", "question": "त्याने कोणास सांगितले की दुसऱ्या समाजावर दबाव आणून कोणत्याही समाजाला गुलाम बनण्याचा अधिकार नाही?", "relevant_doc_ids": ["indicqa-mr-005"], "answer": "ब्रिटिश शासनाच्या सत्ताधाऱ्यांना"}
+{"id": "indicqa-mr-q029", "question": "आंबेडकरांनी गोलमेज परिषदांमध्ये दलितांना कोणते अधिकार असावेत आणि भारताला ब्रिटिशांपासून स्वातंत्र्य मिळावे अशी मागणी केली?", "relevant_doc_ids": ["indicqa-mr-005"], "answer": "सायमन कमिशनने"}
+{"id": "indicqa-mr-q030", "question": "१२ नोव्हेंबर १९२७ रोजी कोण पावले?", "relevant_doc_ids": ["indicqa-mr-006"], "answer": "आंबेडकरांचे बंधू बाळाराम"}
+{"id": "indicqa-mr-q031", "question": "सत्याग्रही कोण होता, ज्याने अनेक सत्याग्रह आणि आंदोलनांचे नेतृत्व केले?", "relevant_doc_ids": ["indicqa-mr-006"], "answer": "डॉ. बाबासाहेब आंबेडकर"}
+{"id": "indicqa-mr-q032", "question": "पुण्यातील पार्वती टेकडीवरील मंदिर कोणासाठी खुले नव्हते?", "relevant_doc_ids": ["indicqa-mr-006"], "answer": "अस्पृश्यांना"}
+{"id": "indicqa-mr-q033", "question": "१३ ऑक्टोबर १९२९ रोजी आंबेडकरांनी कोणता सत्याग्रह सुरू केला?", "relevant_doc_ids": ["indicqa-mr-006"], "answer": "पर्वती"}
+{"id": "indicqa-mr-q034", "question": "युद्ध २ मार्च १९३० रोजी सुरू झाले आणि पुढील किती वर्षे चालू राहिले?", "relevant_doc_ids": ["indicqa-mr-006"], "answer": "पाच वर्षे"}
+{"id": "indicqa-mr-q035", "question": "काय करण्याच्या  हेतूने त्यांनी शस्त्र, पैसा आणि दारू गोळा केले ?", "relevant_doc_ids": ["indicqa-mr-007"], "answer": "हिंदुस्थानात विधिवत स्थापित झालेले सरकार उलथून टाकण्याचा"}
+{"id": "indicqa-mr-q036", "question": "हत्या करण्यासाठी आणि सरकार उलथवून टाकण्यासाठी त्यांनी काय तयार केले ?", "relevant_doc_ids": ["indicqa-mr-007"], "answer": "माणसे, शस्त्रे आणि दारुगोळा जमा केला"}
+{"id": "indicqa-mr-q037", "question": "गुप्त ठेवल्यास काय लढणे सोपे होईल?", "relevant_doc_ids": ["indicqa-mr-007"], "answer": "ही उद्दिष्टे"}
+{"id": "indicqa-mr-q038", "question": "गोव्याचे क्षेत्रफळ किती चौरस मीटर आहे?", "relevant_doc_ids": ["indicqa-mr-008"], "answer": "३,७०२ चौ"}
+{"id": "indicqa-mr-q039", "question": "त्याची लोकसंख्या किती आहे?", "relevant_doc_ids": ["indicqa-mr-008"], "answer": "१४,५७,७२३"}
+{"id": "indicqa-mr-q040", "question": "११ मार्च १९९३ रोजी गोव्याला कोणता दर्जा देण्यात आला?", "relevant_doc_ids": ["indicqa-mr-008"], "answer": "स्वतंत्र राज्याचा"}
+{"id": "indicqa-mr-q041", "question": "क्षेत्रफळानुसार भारतातील सर्वात लहान राज्य आणि सिक्कीम, मिझोराम आणि अरुणाचल प्रदेश नंतर लोकसंख्येनुसार चौथे लहान राज्य कोणते?", "relevant_doc_ids": ["indicqa-mr-008"], "answer": "'गोवा"}
+{"id": "indicqa-mr-q042", "question": "येथे कोणत्या प्रमुख भाषा बोलल्या जातात?", "relevant_doc_ids": ["indicqa-mr-008"], "answer": "कोकणी व मराठी"}
+{"id": "indicqa-mr-q043", "question": "गोव्याला कोणत्या संस्कृतीचा समृद्ध सांस्कृतिक वारसा आहे?", "relevant_doc_ids": ["indicqa-mr-008"], "answer": "ख्रिश्चन"}
+{"id": "indicqa-mr-q044", "question": "कुठल्या दशकाच्या सुरुवातीला सेनच्या लेखांनी सामाजिक निवडीचा सिद्धांत विकसित करण्यास मदत केली?", "relevant_doc_ids": ["indicqa-mr-009"], "answer": "१९६० आणि १९७०"}
+{"id": "indicqa-mr-q045", "question": "सेन यांचे 'चॉईस ऑफ टेक्निक्स' वरील काम कोणाच्या कार्याला पूरक होते?", "relevant_doc_ids": ["indicqa-mr-009"], "answer": "मॉरिस डॉबच्या"}
+{"id": "indicqa-mr-q046", "question": "१९६० च्या दशकात आणि १९७० च्या दशकाच्या सुरुवातीला, सेनच्या लेखांनी सामाजिक निवडीचा सिद्धांत विकसित करण्यास मदत केली, जी कोणी प्रथम लोकप्रिय केली?", "relevant_doc_ids": ["indicqa-mr-009"], "answer": "अमेरिकन अर्थतज्ज्ञ केनेथ बाण"}
+{"id": "indicqa-mr-q047", "question": "सेन यांचे कोणते काम मॉरिस डॉब्सच्या कार्याला पूरक होते?", "relevant_doc_ids": ["indicqa-mr-009"], "answer": "'चॉइस ऑफ टेक्निक्स'"}
+{"id": "indicqa-mr-q048", "question": "कोणाचे 'चॉईस ऑफ टेक्निक्स' वरील काम मॉरिस डॉब्सच्या कार्याला पूरक होते?", "relevant_doc_ids": ["indicqa-mr-009"], "answer": "सेन"}
+{"id": "indicqa-mr-q049", "question": "लहानपणी गांधी काय खात असत?", "relevant_doc_ids": ["indicqa-mr-010"], "answer": "मांस"}
+{"id": "indicqa-mr-q050", "question": "शाकाहाराची संकल्पना कोणत्या परंपरांमध्ये खोलवर रुजलेली आहे?", "relevant_doc_ids": ["indicqa-mr-010"], "answer": "हिंदू तसेच जैन प्रथांमध्ये"}
+{"id": "indicqa-mr-q051", "question": "गांधींच्या जन्मभूमी गुजरातमधील बहुतेक हिंदू आणि सर्व जैन काय होते?", "relevant_doc_ids": ["indicqa-mr-010"], "answer": "शाकाहारी"}
+{"id": "indicqa-mr-q052", "question": "कोणाला माहित होते की अहिंसेचे पालन करण्यासाठी प्रचंड विश्वास आणि धैर्य लागते?", "relevant_doc_ids": ["indicqa-mr-010"], "answer": "गांधीजींना"}
+{"id": "indicqa-mr-q053", "question": "डेटिंगसाठी चुनखडीची साधने राज्यात उत्खनन केव्हा  करण्यात आली?", "relevant_doc_ids": ["indicqa-mr-011"], "answer": "20,000 वर्षांपूर्वी"}
+{"id": "indicqa-mr-q054", "question": "मगध राज्याची स्थापना किती इ.स.पूर्व झाली?", "relevant_doc_ids": ["indicqa-mr-011"], "answer": "3 शतक इ. स. पू."}
+{"id": "indicqa-mr-q055", "question": "कोणता भाग हा प्राचीन भारतीय राज्यांचा एक भाग आहे?", "relevant_doc_ids": ["indicqa-mr-011"], "answer": "निवडणुक भारत"}
+{"id": "indicqa-mr-q056", "question": "कोलकातामध्ये वाहतुकीचा प्रकार हा भूमिगत देखील आहे?", "relevant_doc_ids": ["indicqa-mr-012"], "answer": "मेट्रोची भूमिगत रेल्वे सेवाही"}
+{"id": "indicqa-mr-q057", "question": "कोलकाता हे कोणत्या रहदारीच्या बाबतीत भारतीय उपखंडातील एकमेव शहर आहे?", "relevant_doc_ids": ["indicqa-mr-012"], "answer": "ट्राम"}
+{"id": "indicqa-mr-q058", "question": "एक नवीन स्टेशन 'कोलकाता रेल्वे स्टेशन' हे कोणत्या साली बांधले गेले?", "relevant_doc_ids": ["indicqa-mr-012"], "answer": "२००६"}
+{"id": "indicqa-mr-q059", "question": "कोलकातामध्ये हावडा जंक्शनसह दुसरे कोणते मुख्य रेल्वे स्टेशन जंक्शन आहे?", "relevant_doc_ids": ["indicqa-mr-012"], "answer": "सियालदा"}
+{"id": "indicqa-mr-q060", "question": "कोणाच्या मृत्यूनंतर दिल्लीत एकापाठोपाठ एक वाद निर्माण झाला?", "relevant_doc_ids": ["indicqa-mr-013"], "answer": "इस्लामशाहच्या"}
+{"id": "indicqa-mr-q061", "question": "अमरकोट, सिंध, पाकिस्तान येथे कोणाचा जन्म झाला?", "relevant_doc_ids": ["indicqa-mr-013"], "answer": "अकबरचा"}
+{"id": "indicqa-mr-q062", "question": "तो कोणाचा एकमेव अशिक्षित सम्राट होता?", "relevant_doc_ids": ["indicqa-mr-013"], "answer": "बाबरच्या वंशजांमधील"}
+{"id": "indicqa-mr-q063", "question": "अकबराच्या जन्मानंतर लगेचच कोण आपल्या कुटुंबासह मध्य प्रदेशातील रेवा येथे गेले?", "relevant_doc_ids": ["indicqa-mr-013"], "answer": "हुमायूॅं"}
+{"id": "indicqa-mr-q064", "question": "अकबर आणि कोण तिथे एकत्र वाढले?", "relevant_doc_ids": ["indicqa-mr-013"], "answer": "रेवाचा राजकुमार राम सिंग"}
+{"id": "indicqa-mr-q065", "question": "अकबर सिकंदर शाहचा पाठलाग करत असताना दिल्लीवर कुणी हल्ला केला?", "relevant_doc_ids": ["indicqa-mr-014"], "answer": "हेमचंद्र विक्रमादित्य"}
+{"id": "indicqa-mr-q066", "question": "दिल्लीवर राज्य करणारा शेवटचा हिंदू सम्राट कोण ठरला?", "relevant_doc_ids": ["indicqa-mr-014"], "answer": "हेमू"}
+{"id": "indicqa-mr-q067", "question": "अकबराला त्याच्या सल्लागारांनी कोणत्या ठिकाणी पळून जाण्याचा सल्ला दिला?", "relevant_doc_ids": ["indicqa-mr-014"], "answer": "काबूलला"}
+{"id": "indicqa-mr-q068", "question": "हुमायूॅंला दिल्लीबाहेर हाकलून तिथल्या सिंहासनावर कुणी कब्जा केला होता?", "relevant_doc_ids": ["indicqa-mr-014"], "answer": "शेरशाह सुरी"}
+{"id": "indicqa-mr-q069", "question": "दिल्लीची सल्तनत तर्दी बेग खानला सोपवून अकबर स्वतः कोणत्या ठिकाणी गेला?", "relevant_doc_ids": ["indicqa-mr-014"], "answer": "पंजाबकडे"}
+{"id": "indicqa-mr-q070", "question": "अटलबिहारी वाजपेयी पार्क कोणत्या विकास प्राधिकरणाने विकसित केले आहे?", "relevant_doc_ids": ["indicqa-mr-015"], "answer": "इंदूर"}
+{"id": "indicqa-mr-q071", "question": "कोणत्या उद्यानाला पिपल्यापा पार्क किंवा इनडोअर रिजनल पार्क म्हणूनही ओळखले जाते?", "relevant_doc_ids": ["indicqa-mr-015"], "answer": "अटलबिहारी वाजपेयी पार्क"}
+{"id": "indicqa-mr-q072", "question": "कोणत्या मंदिरात मोठा वेद पाठशाळा (वेद विद्यापीठ) हॉल आहे?", "relevant_doc_ids": ["indicqa-mr-015"], "answer": "अन्नपूर्णा मन्दिर"}
+{"id": "indicqa-mr-q073", "question": "अहिल्येश्वर मन्दिर कोणत्या नदीच्या काठावर आहे?", "relevant_doc_ids": ["indicqa-mr-015"], "answer": "नर्मदा"}
+{"id": "indicqa-mr-q074", "question": "इन्दूरमधील आरामदायक आणि प्रशस्त असे कोणते जैन तीर्थक्षेत्र आहे?", "relevant_doc_ids": ["indicqa-mr-015"], "answer": "काच मन्दिर"}
+{"id": "indicqa-mr-q075", "question": "अन्नपूर्णा मन्दिर येथील अन्नपूर्णा देवीच्या तीर्थयात्रेला कुठे जातात?", "relevant_doc_ids": ["indicqa-mr-015"], "answer": "त्र्यम्बकेश्वर"}
+{"id": "indicqa-mr-q076", "question": "कोणत्या भारतातील रामायण दक्षिण भारत आणि आग्नेय आशियातील लोकप्रिय आवृत्त्यांपेक्षा वेगळे आहे?", "relevant_doc_ids": ["indicqa-mr-016"], "answer": "उत्तर"}
+{"id": "indicqa-mr-q077", "question": "लोकसाहित्यात कशाच्या अनेक भिन्न आवृत्त्या आहेत?", "relevant_doc_ids": ["indicqa-mr-016"], "answer": "रामायणाच्या कथेचे"}
+{"id": "indicqa-mr-q078", "question": "जानपद कथेच्या आवृत्त्यांमध्ये राम कोणत्या भूमिकेत दिसतो?", "relevant_doc_ids": ["indicqa-mr-016"], "answer": "दुय्यम व दुर्बल"}
+{"id": "indicqa-mr-q079", "question": "थायलंड, कंबोडिया, मलेशिया, लाओस, व्हिएतनाम आणि इंडोनेशिया मध्ये कोणता पंथ लोकप्रिय आहे?", "relevant_doc_ids": ["indicqa-mr-016"], "answer": "रामायणाचा कथासंप्रदाय"}
+{"id": "indicqa-mr-q080", "question": "मलेशियाच्या काही आवृत्त्यांमध्ये रामापेक्षा कोणाला जास्त महत्त्व दिले जाते?", "relevant_doc_ids": ["indicqa-mr-016"], "answer": "लक्ष्मणास"}
+{"id": "indicqa-mr-q081", "question": "दक्षिण-पूर्व मध्ये, रामनगर आणि मांडला दरम्यान किती किमी मैल आहे ?", "relevant_doc_ids": ["indicqa-mr-017"], "answer": "(१५.५ मैल"}
+{"id": "indicqa-mr-q082", "question": "नदी कोठून पश्चिमेकडे वाहते?", "relevant_doc_ids": ["indicqa-mr-017"], "answer": "सोनारामडपासून"}
+{"id": "indicqa-mr-q083", "question": "नर्मदा नदी मध्य प्रदेशातील अनुपपूर जिल्ह्यातील अमरकंटक येथे कुठून  उगम पावते?", "relevant_doc_ids": ["indicqa-mr-017"], "answer": "नर्मदा कुंडातून"}
+{"id": "indicqa-mr-q084", "question": "कोणत्या वर्षी अमर्त्य सेन आपल्या कुटुंबासह पश्चिम बंगालला गेले?", "relevant_doc_ids": ["indicqa-mr-018"], "answer": "पाथ भवनात"}
+{"id": "indicqa-mr-q085", "question": "कोणत्या वर्षी तो आपल्या कुटुंबासह पश्चिम बंगालला गेला?", "relevant_doc_ids": ["indicqa-mr-018"], "answer": "१९४५ मध्ये"}
+{"id": "indicqa-mr-q086", "question": "बंगाल ब्रिटिश भारतात बंगाली हिंदू वैद्य कुटुंबात कोणाचा जन्म झाला?", "relevant_doc_ids": ["indicqa-mr-018"], "answer": "अमर्त्य सेनचा"}
+{"id": "indicqa-mr-q087", "question": "ढाका विद्यापीठात रसायनशास्त्राचे प्राध्यापक कोण होते?", "relevant_doc_ids": ["indicqa-mr-018"], "answer": "आशुतोष अमर्त्य सेन"}
+{"id": "indicqa-mr-q088", "question": "सेनने आपले उच्च माध्यमिक शिक्षण १९४० मध्ये ढाका येथील कोणत्या शाळेत सुरू केले?", "relevant_doc_ids": ["indicqa-mr-018"], "answer": "सेंट ग्रेगरी स्कूलमध्ये"}
+{"id": "indicqa-mr-q089", "question": "तो कोलकाताच्या प्रेसिडेन्सी कॉलेजमध्ये कधी गेला?", "relevant_doc_ids": ["indicqa-mr-018"], "answer": "१९५१"}
+{"id": "indicqa-mr-q090", "question": "डॉ. आंबेडकर कोलंबिया विद्यपीठात जेव्हा \"भारतातील जाती, त्याचे मूळ, विकास आणि वास्तव\" यावर बोलले तेव्हा त्यांचे वय किती होते?", "relevant_doc_ids": ["indicqa-mr-019"], "answer": "२५"}
+{"id": "indicqa-mr-q091", "question": "टाइम्स ऑफ इंडियाने कोणत्या दिवशी व साली इंदूर राज्यातील अहवालाची तुलना केली?", "relevant_doc_ids": ["indicqa-mr-019"], "answer": "४ जानेवारी, १९२८"}
+{"id": "indicqa-mr-q092", "question": "१९१६ मध्ये डॉक्टर भीमराव आंबेडकरांना अमेरिकेतील कोलंबिया विद्यापीठात कोणी आमंत्रित केले?", "relevant_doc_ids": ["indicqa-mr-019"], "answer": "डॉ. ए. ए. गोल्डनविझर"}
+{"id": "indicqa-mr-q093", "question": "डॉ. आंबेडकरांच्या मते, कोणी जातीच्या कायद्याचा उल्लेख केला नाही?", "relevant_doc_ids": ["indicqa-mr-019"], "answer": "मनूने"}
+{"id": "indicqa-mr-q094", "question": "अशफाकउल्ला याला प्रत्येक जण प्रेमाने काय म्हणत असत?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "\"अच्छू \""}
+{"id": "indicqa-mr-q095", "question": "राम प्रसाद बिसमिल कोणत्या गावचा होता?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "शहाजहानपूर"}
+{"id": "indicqa-mr-q096", "question": "रियासत उल्लाच्या सर्वोत्तम वर्गमित्राचे नाव काय?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "बिस्मिल"}
+{"id": "indicqa-mr-q097", "question": "अशफाक कुठे पोहोचला?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "खन्नौत नदीच्या किनारी"}
+{"id": "indicqa-mr-q098", "question": "आर्य समाजात कोण पोहोचले?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "अशफाक"}
+{"id": "indicqa-mr-q099", "question": "अशफाकउल्लाच्या मोठ्या भावाचे नाव काय होते?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "रियासत उल्ला"}
+{"id": "indicqa-mr-q100", "question": "बिसमिल याला भेटण्यासाठी कोण उत्सुक होता?", "relevant_doc_ids": ["indicqa-mr-020"], "answer": "अशफाक"}
+{"id": "indicqa-mr-q101", "question": "जर माझ्याकडे असे कार्य करण्याचे धैर्य असेल तर माझे बक्षीस काय आहे असे भगतसिंग यांनी म्हटले?", "relevant_doc_ids": ["indicqa-mr-021"], "answer": "आपल्या हाल-अपेष्टांचे व त्यागाचे बक्षीस"}
+{"id": "indicqa-mr-q102", "question": "कोणी आधीच निकाल दिला आहे?", "relevant_doc_ids": ["indicqa-mr-021"], "answer": "न्यायालयाचा"}
+{"id": "indicqa-mr-q103", "question": "सुसिमाने अशोकास कोणत्या मोहिमेस पाठवण्यासाठी सांगितले?", "relevant_doc_ids": ["indicqa-mr-022"], "answer": "तक्षशिला"}
+{"id": "indicqa-mr-q104", "question": "सम्राट अशोकावर हिंसक हल्ले कोणी केले होते?", "relevant_doc_ids": ["indicqa-mr-022"], "answer": "सुसीमने"}
+{"id": "indicqa-mr-q105", "question": "सुसिम हा कुणाचा मुलगा होता?", "relevant_doc_ids": ["indicqa-mr-022"], "answer": "बिंदुसारचा"}
+{"id": "indicqa-mr-q106", "question": "सम्राट अशोकाने कोणत्या सैन्याचे नेतृत्व केले होते?", "relevant_doc_ids": ["indicqa-mr-022"], "answer": "मौर्य सैन्याच्या अनेक तुकड्यांचे"}
+{"id": "indicqa-mr-q107", "question": "सम्राट अशोक भूमिगत होऊन कोणत्या ठिकाणी राहिला?", "relevant_doc_ids": ["indicqa-mr-022"], "answer": "कलिंगमध्ये"}
+{"id": "indicqa-mr-q108", "question": "त्याने कोणत्या साम्राज्याच्या जागी शुंगा साम्राज्य स्थापन केले?", "relevant_doc_ids": ["indicqa-mr-023"], "answer": "मौर्य साम्राज्याच्या"}
+{"id": "indicqa-mr-q109", "question": "त्याचे राज्य कोणापेक्षा खूपच लहान होते?", "relevant_doc_ids": ["indicqa-mr-023"], "answer": "अशोकाच्या साम्राज्याहून"}
+{"id": "indicqa-mr-q110", "question": "अशोकाच्या राजवटीनंतर मौर्य साम्राज्यावर दुर्बल राजांनी किती वर्षे राज्य केले?", "relevant_doc_ids": ["indicqa-mr-023"], "answer": "५०"}
+{"id": "indicqa-mr-q111", "question": "लष्करी मोहिमेदरम्यान त्यांचा प्रमुख जनरल पुष्यमित्र शुंग यांनी १८५ बीसी मध्ये कोणाची हत्या केली?", "relevant_doc_ids": ["indicqa-mr-023"], "answer": "बृहद्रथाची"}
+{"id": "indicqa-mr-q112", "question": "तो कशाचा अनुयायी होता?", "relevant_doc_ids": ["indicqa-mr-023"], "answer": "बुद्ध धर्माचा"}
+{"id": "indicqa-mr-q113", "question": "ख्रिस्तांच्या जन्मापर्यंत त्यांचे राज्य अस्तित्वात आहे हे कोणी स्पष्ट केले?", "relevant_doc_ids": ["indicqa-mr-023"], "answer": "एटिने लॅमोते व रोमिला थापार"}
+{"id": "indicqa-mr-q114", "question": "त्याने बौद्ध धर्माचे काय करायचे ठरवले?", "relevant_doc_ids": ["indicqa-mr-024"], "answer": "अवलंबायचे"}
+{"id": "indicqa-mr-q115", "question": "अशोकाने पाटलीपुत्र येथे बौद्ध धर्माची कोणती परिषद बोलावली?", "relevant_doc_ids": ["indicqa-mr-024"], "answer": "बौद्ध धर्माची"}
+{"id": "indicqa-mr-q116", "question": "या विनाशकारी युद्धानंतर अशोकाने शांतता, अहिंसा, प्रेम आणि करुणा या आपल्या मूलभूत तत्त्वांसह कोणत्या मार्गाचा अवलंब करण्याचे ठरवले?", "relevant_doc_ids": ["indicqa-mr-024"], "answer": "बौद्ध धर्मीयांचा मार्ग"}
+{"id": "indicqa-mr-q117", "question": "सम्राट अशोकाच्या मुलाचे नाव काय होते?", "relevant_doc_ids": ["indicqa-mr-024"], "answer": "महेंद्र"}
+{"id": "indicqa-mr-q118", "question": "बौद्ध धर्माच्या जगभरात पसरण्यासाठी अशोकाचे कार्य जबाबदार आहे असे कोणाचे मत आहे?", "relevant_doc_ids": ["indicqa-mr-024"], "answer": "बहुतेक इतिहासकार"}
+{"id": "indicqa-mr-q119", "question": "सम्राट अशोकाच्या मुलीचे नाव काय होते?", "relevant_doc_ids": ["indicqa-mr-024"], "answer": "संघमित्रा"}

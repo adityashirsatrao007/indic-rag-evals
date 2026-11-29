@@ -36,6 +36,10 @@ def run_cli(*args: str, cwd: Path) -> subprocess.CompletedProcess[str]:
         env=env,
         capture_output=True,
         text=True,
+        # The CLI writes UTF-8 (it reconfigures stdout on Windows), so decode
+        # with the same encoding instead of the console's legacy code page.
+        encoding="utf-8",
+        errors="replace",
         timeout=180,
     )
 

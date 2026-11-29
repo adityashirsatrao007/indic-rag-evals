@@ -2,20 +2,33 @@ name: ci
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
 
+      # bash exists on both runners, so PYTHONPATH=... works unchanged and the
+      # Windows job exercises the UTF-8 console path the suite used to fail on.
       - name: Unit tests
+        shell: bash
         run: PYTHONPATH=src python3 -m unittest discover -s tests -v
 
       - name: CLI smoke (full offline evaluation)
+        shell: bash
         run: PYTHONPATH=src python3 -m rageval evaluate --docs data/documents --qrels data/eval/qa.jsonl --out results/
+
+      - name: IndicQA subset evaluation (committed corpus, no network)
+        shell: bash
+        run: PYTHONPATH=src python3 -m rageval evaluate --docs data/indicqa/documents --qrels data/indicqa/qa.jsonl --out results/indicqa
