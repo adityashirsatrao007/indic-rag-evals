@@ -1,44 +1,32 @@
 # indic-rag-evals
 
-**Retrieval-Augmented Generation over Hindi + Marathi documents, with a real,
-reproducible evaluation harness.**
+**Which retriever finds the right Hindi or Marathi document? On 240 IndicQA
+questions, character 3-grams beat word-level BM25 by 8 points at Recall@1, and
+fusing the two did not help.**
 
-Offline, deterministic, and dependency-free: the core path runs on the Python 3
-standard library only (developed and tested on Python 3.14.7). No API keys, no
-network, no `pip install` required to reproduce every number on this page.
+| Retriever | Recall@1 | Recall@5 | nDCG@5 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 on words | 0.829 | 0.963 | 0.905 | 0.885 |
+| **BM25 on character 3-grams** | **0.908** | **0.988** | **0.954** | **0.942** |
+| Hybrid of the two (RRF) | 0.867 | 0.983 | 0.933 | 0.916 |
+
+The questions come from AI4Bharat's
+[IndicQA](https://huggingface.co/datasets/ai4bharat/IndicQA) (CC BY 4.0), over 56
+paragraphs. The corpus is small, so read the gap between retrievers rather than
+the absolute scores. [Full results and what they do not show](#external-check-240-questions-from-indicqa).
+
+The harness uses only the Python standard library. This reproduces the table with
+no install, no API key and no network:
+
+```bash
+PYTHONPATH=src python3 -m rageval evaluate \
+  --docs data/indicqa/documents --qrels data/indicqa/qa.jsonl --out results/indicqa
+```
 
 ## Part of a set
 
 Four small Indian-language AI evaluation harnesses, each reproducible with no API key:
 [ASR benchmark](https://github.com/adityashirsatrao007/sarvam-asr-benchmark) · [voice-agent regression](https://github.com/adityashirsatrao007/voice-agent-regression) · [document extraction](https://github.com/adityashirsatrao007/sarvam-vision-doc-extract).
-
----
-
-## The 92% problem
-
-I already have a RAG project that reports a **"92% hit-rate."** That number was
-eyeballed from a demo: no labelled query set, no stated metric, no definition of
-"hit," no way for anyone else to re-run it. For a job where the work is *measuring*
-retrieval and generation quality, an unverifiable headline number is worse than no
-number.
-
-This repo replaces the vibe with an artifact:
-
-- a **labelled eval set** (`data/eval/qa.jsonl`, 12 queries, gold document ids +
-  gold answers),
-- **standard retrieval metrics** computed by hand-written, tested code
-  (Recall@1/3/5, nDCG@1/3/5, MRR) and **answer metrics** (token-F1, exact match),
-- a **second, external check** on 240 questions from AI4Bharat's CC BY 4.0
-  [IndicQA](https://huggingface.co/datasets/ai4bharat/IndicQA) dataset, so the
-  headline is not only measured on data I wrote,
-- an **offline pipeline** that writes `results/metrics.csv` and
-  `results/report.md` on any machine in under a second,
-- an **error analysis** you can read query by query, not just an average.
-
-For what it is worth, the old "92%" lands in a plausible place: on this set the
-char-gram index reaches **Recall@1 = 0.9167**. The difference is that 0.9167 here
-is defined, computed by `metrics.py`, asserted by `tests/`, and traceable to the
-individual queries that failed.
 
 ---
 
@@ -68,7 +56,7 @@ attached to its top hit.
 # 1. the test suite (stdlib unittest, 113 tests)
 cd indic-rag-evals && PYTHONPATH=src python3 -m unittest discover -s tests -v
 
-# 2. the full evaluation -> results/metrics.csv + results/report.md
+# 2. the 12-query evaluation -> results/metrics.csv + results/report.md
 PYTHONPATH=src python3 -m rageval evaluate --docs data/documents --qrels data/eval/qa.jsonl --out results/
 
 # 3. ad-hoc search
@@ -95,11 +83,14 @@ same encoding, which is why the suite now passes on Windows as well as Linux.
 
 ---
 
-## Real output
+## The 12-query set I wrote
+
+A small hand-labelled set (`data/eval/qa.jsonl`) that is easy to read query by
+query. It is for error analysis, not for the headline.
 
 ### `rageval evaluate` (stdout)
 
-Produced by command 2 above, pasted verbatim:
+Produced by command 2 above:
 
 ```
 corpus: 6 documents, 12 queries
@@ -247,6 +238,15 @@ What this does and does not show:
    paragraphs means ~4 questions share each gold document, and paragraphs are
    long and topically distinct. A production corpus has near-duplicate
    documents, which this subset does not model.
+
+---
+
+## Why this exists
+
+I already had a RAG project that reported a "92% hit-rate". That number was read
+off a demo: no labelled queries, no stated metric, no way for anyone to re-run it.
+Here every score has a definition, a test and a list of the individual queries that
+failed, and the main result is measured on questions I did not write.
 
 ---
 
