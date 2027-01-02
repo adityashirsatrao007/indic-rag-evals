@@ -12,6 +12,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from rageval.metrics import (  # noqa: E402
+    contains_answer,
     dcg_at_k,
     exact_match,
     evaluate_rankings,
@@ -23,6 +24,19 @@ from rageval.metrics import (  # noqa: E402
     reciprocal_rank,
     token_f1,
 )
+
+
+class ContainsAnswerTests(unittest.TestCase):
+    def test_short_span_inside_a_sentence(self) -> None:
+        self.assertEqual(contains_answer("रेल 1853 में शुरू हुई।", "1853"), 1.0)
+
+    def test_partial_words_do_not_count(self) -> None:
+        self.assertEqual(contains_answer("सन 18530 में", "1853"), 0.0)
+        self.assertEqual(contains_answer("रामपुर में", "राम"), 0.0)
+
+    def test_empty_answer_or_prediction(self) -> None:
+        self.assertEqual(contains_answer("कुछ", "।"), 0.0)
+        self.assertEqual(contains_answer("", "राम"), 0.0)
 
 
 class NormalizationTests(unittest.TestCase):

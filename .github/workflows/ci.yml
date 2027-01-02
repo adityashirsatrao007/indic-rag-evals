@@ -11,13 +11,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.14']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.14'
+          python-version: ${{ matrix.python }}
 
       # bash exists on both runners, so PYTHONPATH=... works unchanged and the
       # Windows job exercises the UTF-8 console path the suite used to fail on.
@@ -29,6 +30,6 @@ jobs:
         shell: bash
         run: PYTHONPATH=src python3 -m rageval evaluate --docs data/documents --qrels data/eval/qa.jsonl --out results/
 
-      - name: IndicQA subset evaluation (committed corpus, no network)
+      - name: IndicQA evaluation (committed corpus, no network)
         shell: bash
         run: PYTHONPATH=src python3 -m rageval evaluate --docs data/indicqa/documents --qrels data/indicqa/qa.jsonl --out results/indicqa

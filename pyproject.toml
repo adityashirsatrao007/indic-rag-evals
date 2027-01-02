@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indic-rag-evals"
+description = "Retrieval evaluation for Hindi and Marathi: BM25, character n-grams and embeddings on IndicQA."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Aditya Shirsatrao" }]
+dynamic = ["version"]
+# The core harness needs only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+dense = ["sentence-transformers>=3"]
+llm = ["requests>=2.31"]
+
+[project.scripts]
+rageval = "rageval.cli:main"
+
+[project.urls]
+Repository = "https://github.com/adityashirsatrao007/indic-rag-evals"
+
+[tool.setuptools.dynamic]
+version = { attr = "rageval.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindi and Marathi search, side by side</title>
+<meta name="description" content="Compare word search, character search and embeddings on 2,145 Hindi and Marathi questions.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #ffffff; --ink: #191919; --muted: #5f5f5f; --line: #dedede;
+  --accent: #1f68bd; --hit: #e6f4ec; --hit-ink: #0b6434;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191919; --ink: #efefef; --muted: #a8a8a8; --line: #3a3a3a;
+    --accent: #7db5f5; --hit: #17362a; --hit-ink: #8fdcb2;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.55 system-ui, "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+p { max-width: 68ch; margin: 0 0 16px; }
+a { color: var(--accent); }
+form { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 12px; }
+input, button, select { font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+input { flex: 1 1 320px; min-width: 0; }
+button { cursor: pointer; }
+button[type=submit] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); }
+.pick select { max-width: 100%; color: var(--ink); }
+#answer { margin: 20px 0 0; min-height: 1.55em; }
+#columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 16px; }
+h2 { font-size: 17px; margin: 0; }
+.note { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li { border-top: 1px solid var(--line); padding: 10px 0; }
+li.gold { background: var(--hit); padding-inline: 10px; margin-inline: -10px; }
+.rank { font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+li.gold .rank { color: var(--hit-ink); font-weight: 600; }
+.text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Which search finds the right Hindi or Marathi paragraph?</h1>
+  <p>Ask about one of 511 paragraphs and compare how each method ranks them.
+     Word and character search run in this page. Embedding results are recorded from the evaluation,
+     so they appear only for the dataset's own questions.</p>
+  <form id="form">
+    <input id="query" aria-label="Question in Hindi or Marathi" autocomplete="off" disabled>
+    <button type="submit" disabled>Search</button>
+  </form>
+  <div class="pick">
+    <label for="kind">Pick a question where</label>
+    <select id="kind" disabled></select>
+    <button id="next" type="button" disabled>Show one</button>
+  </div>
+  <p id="answer" role="status">Loading the corpus…</p>
+  <div id="columns"></div>
+  <p class="note" style="margin-top:36px">Questions and paragraphs:
+    <a href="https://huggingface.co/datasets/ai4bharat/IndicQA">IndicQA</a> by AI4Bharat, CC BY 4.0.
+    Code and full results: <a href="https://github.com/adityashirsatrao007/indic-rag-evals">indic-rag-evals</a>.</p>
+</main>
+<script src="search.js"></script>
+<script>
+const COLUMNS = [
+  ["bm25", "Words", "BM25 on whole words"],
+  ["char-gram", "Characters", "BM25 on 3-letter pieces"],
+  ["dense", "Embeddings", "bge-m3, recorded"],
+  ["char-gram+dense", "Characters + embeddings", "Both rankings fused, recorded"],
+];
+const first = (ranking, gold) => ranking[0] === gold;
+const KINDS = [
+  ["characters beat words", (r, g) => first(r["char-gram"], g) && !first(r.bm25, g)],
+  ["words beat characters", (r, g) => first(r.bm25, g) && !first(r["char-gram"], g)],
+  ["embeddings beat characters", (r, g) => first(r.dense, g) && !first(r["char-gram"], g)],
+  ["characters beat embeddings", (r, g) => first(r["char-gram"], g) && !first(r.dense, g)],
+  ["every method is wrong", (r, g) => Object.values(r).every((ranking) => !first(ranking, g))],
+];
+const $ = (id) => document.getElementById(id);
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+};
+let data, searcher, byText;
+const opening = new Map();
+
+function show(query, question = byText.get(query.trim())) {
+  const gold = question ? question[2] : null;
+  $("answer").textContent = question
+    ? `Reference answer: ${question[1]}. The paragraph that contains it is highlighted.`
+    : "This question is not in the dataset, so no paragraph is marked as correct.";
+  $("columns").replaceChildren(...COLUMNS.filter(([name]) => question || name in searcher.indexes).map(([name, title, note]) => {
+    const column = el("section");
+    column.append(el("h2", "", title), el("p", "note", note));
+    const hits = name in searcher.indexes
+      ? searcher.search(name, query).map((hit) => [hit.doc, data.chunks[hit.chunk][1]])
+      : question[3][name].map((doc) => [doc, opening.get(doc)]);
+    if (!hits.length) column.append(el("p", "", "Nothing matched."));
+    const list = el("ol");
+    hits.forEach(([doc, text], i) => {
+      const item = el("li", doc === gold ? "gold" : "");
+      const rank = el("div", "rank");
+      rank.append(el("span", "", `${i + 1}`), el("span", "", doc === gold ? "Correct paragraph" : ""));
+      const body = el("div", "text", text);
+      body.lang = data.docs[doc].lang;
+      item.append(rank, body);
+      list.append(item);
+    });
+    column.append(list);
+    if (question && hits.length && !hits.some(([doc]) => doc === gold)) {
+      column.append(el("p", "note", "The correct paragraph is not in the top 5."));
+    }
+    return column;
+  }));
+}
+
+// Live ranking for two methods, recorded for the other two. Questions are
+// checked in random order until one fits, so nothing is ranked up front.
+function pick() {
+  const fits = KINDS[$("kind").value][1];
+  const start = Math.floor(Math.random() * data.questions.length);
+  for (let i = 0; i < data.questions.length; i++) {
+    const question = data.questions[(start + i * 7) % data.questions.length];
+    const [text, , gold, recorded] = question;
+    const rankings = { ...recorded };
+    for (const name in searcher.indexes) rankings[name] = searcher.search(name, text).map((hit) => hit.doc);
+    if (fits(rankings, gold)) {
+      $("query").value = text;
+      return show(text, question);
+    }
+  }
+}
+
+fetch("data.json").then((response) => {
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}).then((loaded) => {
+  data = loaded;
+  searcher = new Searcher(data);
+  byText = new Map(data.questions.map((question) => [question[0].trim(), question]));
+  for (const [doc, text] of data.chunks) if (!opening.has(doc)) opening.set(doc, text);
+  KINDS.forEach(([label], i) => $("kind").append(new Option(label, i)));
+  document.querySelectorAll(":disabled").forEach((node) => { node.disabled = false; });
+  $("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if ($("query").value.trim()) show($("query").value);
+  });
+  $("next").addEventListener("click", pick);
+  pick();
+}).catch(() => {
+  $("answer").textContent = "The corpus did not load. Serve this folder over HTTP: python3 -m http.server -d docs";
+});
+</script>
+</body>
+</html>
