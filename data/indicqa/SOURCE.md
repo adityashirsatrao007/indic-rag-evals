@@ -1,12 +1,12 @@
-# IndicQA subset
+# IndicQA corpus
 
 Derived from [IndicQA](https://huggingface.co/datasets/ai4bharat/IndicQA)
 by AI4Bharat, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Each paragraph became one document; each answerable question became one
 qrels row. Regenerate with `python -m rageval fetch-indicqa`.
 
-- documents: 56
-- questions: 240
+- documents: 511
+- questions: 2145
 
 ## Source files
 
