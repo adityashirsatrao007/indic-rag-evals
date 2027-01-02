@@ -22,6 +22,7 @@ from .bm25 import is_word_char
 __all__ = [
     "QueryResult",
     "StrategyMetrics",
+    "contains_answer",
     "dcg_at_k",
     "exact_match",
     "mean",
@@ -85,6 +86,19 @@ def token_f1(prediction: str, gold: str) -> float:
 def exact_match(prediction: str, gold: str) -> float:
     """1.0 when normalised prediction equals normalised gold, else 0.0."""
     return 1.0 if normalize(prediction) == normalize(gold) else 0.0
+
+
+def contains_answer(prediction: str, gold: str) -> float:
+    """1.0 when the gold answer appears as whole words inside *prediction*.
+
+    The extractive generator returns a full sentence while IndicQA answers are
+    short spans, so exact match is 0 by construction.  Containment asks the
+    useful question instead: did we pick a sentence that holds the answer?
+    """
+    reference = normalize(gold)
+    if not reference:
+        return 0.0
+    return 1.0 if f" {reference} " in f" {normalize(prediction)} " else 0.0
 
 
 def recall_at_k(
@@ -190,6 +204,7 @@ class QueryResult:
     prediction: str = ""
     token_f1: float = 0.0
     exact: float = 0.0
+    contained: float = 0.0
 
 
 @dataclass
@@ -203,6 +218,7 @@ class StrategyMetrics:
     mrr: float
     token_f1: float | None
     exact_match: float | None
+    answer_contained: float | None = None
     per_query: list[QueryResult] = field(default_factory=list)
 
     def row(self, k_values: Sequence[int] = (1, 3, 5)) -> dict[str, object]:
@@ -218,6 +234,9 @@ class StrategyMetrics:
         )
         row["exact_match"] = (
             round(self.exact_match, 4) if self.exact_match is not None else ""
+        )
+        row["answer_contained"] = (
+            round(self.answer_contained, 4) if self.answer_contained is not None else ""
         )
         row["n_queries"] = self.n_queries
         return row
@@ -272,6 +291,7 @@ def evaluate_rankings(
             result.prediction = prediction
             result.token_f1 = token_f1(prediction, gold)
             result.exact = exact_match(prediction, gold)
+            result.contained = contains_answer(prediction, gold)
 
     # Macro-average: every query counts the same (the standard in IR eval),
     # so a query with several gold documents cannot outweigh a single-doc one.
@@ -291,5 +311,8 @@ def evaluate_rankings(
         mrr=mean([r.rr for r in per_query]),
         token_f1=mean([r.token_f1 for r in per_query]) if answer_scores else None,
         exact_match=mean([r.exact for r in per_query]) if answer_scores else None,
+        answer_contained=(
+            mean([r.contained for r in per_query]) if answer_scores else None
+        ),
         per_query=per_query,
     )

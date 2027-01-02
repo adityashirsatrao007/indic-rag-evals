@@ -8,6 +8,7 @@ the artefacts it writes.
 from __future__ import annotations
 
 import csv
+import json
 import os
 import subprocess
 import sys
@@ -92,6 +93,25 @@ class EvaluateCliTests(unittest.TestCase):
                     )
                 self.assertEqual(int(row["n_queries"]), 12)
 
+            with (out / "comparisons.csv").open(encoding="utf-8", newline="") as handle:
+                compared = {
+                    (row["language"], row["strategy"], row["metric"]): row
+                    for row in csv.DictReader(handle)
+                }
+            # overall and both languages, against the first strategy
+            self.assertEqual({key[0] for key in compared}, {"all", "hi", "mr"})
+            row = compared[("all", "char-gram", "recall@1")]
+            self.assertEqual(row["baseline"], "bm25")
+            self.assertAlmostEqual(float(row["difference"]), 0.0833, places=4)
+            self.assertLessEqual(float(row["ci_low"]), float(row["mean"]))
+
+            rankings = [
+                json.loads(line)
+                for line in (out / "rankings.jsonl").read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(len(rankings), 12)
+            self.assertEqual(set(rankings[0]["rankings"]), {"bm25", "char-gram", "hybrid"})
+
             report = report_path.read_text(encoding="utf-8")
             self.assertIn("# indic-rag-evals — evaluation report", report)
             self.assertIn("## Summary", report)
@@ -131,6 +151,25 @@ class EvaluateCliTests(unittest.TestCase):
             lines = [line for line in text.splitlines() if line.startswith("bm25")]
             self.assertTrue(lines)
             self.assertIn(",,", lines[0])  # blank token_f1 + exact_match cells
+
+    def test_romanized_questions_defeat_lexical_search(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            proc = run_cli(
+                "evaluate",
+                "--docs", str(DOCS),
+                "--qrels", str(QRELS),
+                "--out", str(work / "out"),
+                "--strategies", "char-gram",
+                "--romanize-queries",
+                cwd=work,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            with (work / "out" / "metrics.csv").open(encoding="utf-8", newline="") as handle:
+                row = next(csv.DictReader(handle))
+            self.assertLess(float(row["recall@1"]), 0.6)
+            report = (work / "out" / "report.md").read_text(encoding="utf-8")
+            self.assertIn("converted to Latin script", report)
 
     def test_evaluate_single_strategy_and_weighted_fusion(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

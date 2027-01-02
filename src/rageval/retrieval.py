@@ -7,10 +7,10 @@ is only imported when a strategy actually needs it, so
 
 from __future__ import annotations
 
-import math
 import os
 from dataclasses import dataclass
 from enum import Enum
+from functools import cached_property
 from typing import Iterable, Mapping, Sequence
 
 from .bm25 import (
@@ -30,11 +30,11 @@ __all__ = [
     "Retriever",
     "ScoredDoc",
     "Strategy",
-    "cosine",
     "fuse_rrf",
     "fuse_weighted",
     "iter_document_languages",
     "load_qrels",
+    "prompt_prefixes",
 ]
 
 
@@ -57,6 +57,8 @@ class Strategy(str, Enum):
     BM25 = "bm25"
     CHAR_GRAM = "char-gram"
     HYBRID = "hybrid"
+    DENSE = "dense"
+    CHAR_GRAM_DENSE = "char-gram+dense"
     HYBRID_DENSE = "hybrid+dense"
 
     @classmethod
@@ -81,11 +83,15 @@ class Strategy(str, Enum):
             return ("char-gram",)
         if self is Strategy.HYBRID:
             return ("bm25", "char-gram")
+        if self is Strategy.DENSE:
+            return ("dense",)
+        if self is Strategy.CHAR_GRAM_DENSE:
+            return ("char-gram", "dense")
         return ("bm25", "char-gram", "dense")
 
     @property
     def uses_dense(self) -> bool:
-        return self is Strategy.HYBRID_DENSE
+        return "dense" in self.components
 
 
 @dataclass(frozen=True)
@@ -137,18 +143,6 @@ def load_qrels(path: str) -> list[Query]:
     if not queries:
         raise ValueError(f"{path}: no queries found")
     return queries
-
-
-def cosine(a: Sequence[float], b: Sequence[float]) -> float:
-    """Cosine similarity of two equal-length vectors (0.0 if either is empty)."""
-    if not a or not b or len(a) != len(b):
-        return 0.0
-    dot = sum(x * y for x, y in zip(a, b))
-    norm_a = math.sqrt(sum(x * x for x in a))
-    norm_b = math.sqrt(sum(y * y for y in b))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
-    return dot / (norm_a * norm_b)
 
 
 # --------------------------------------------------------------------------
@@ -222,17 +216,34 @@ def fuse_weighted(
 # --------------------------------------------------------------------------
 # optional dense encoder
 # --------------------------------------------------------------------------
+DEFAULT_DENSE_MODEL = "intfloat/multilingual-e5-small"
+
+
+def prompt_prefixes(model_name: str) -> tuple[str, str]:
+    """``(query, passage)`` prefixes a model was trained with.
+
+    E5 models expect every input to say which side of the search it is on;
+    leaving the prefixes out understates how well they retrieve.
+    """
+    name = model_name.lower().rstrip("/").split("/")[-1]
+    if "e5-" in name and "instruct" not in name:
+        return "query: ", "passage: "
+    return "", ""
+
+
 class DenseEncoder:
     """Thin wrapper around sentence-transformers, imported lazily.
 
     Raises :class:`MissingDependencyError` with an install hint when the
     package is absent, so callers fail with an actionable message.
+
+    Vectors are unit length, so cosine similarity is a dot product, and they
+    are remembered per text: several strategies can share one encoder without
+    embedding the corpus again.
     """
 
     def __init__(self, model_name: str | None = None) -> None:
-        name = model_name or os.environ.get(
-            "RAGEVAL_DENSE_MODEL", "paraphrase-multilingual-MiniLM-L12-v2"
-        )
+        name = model_name or os.environ.get("RAGEVAL_DENSE_MODEL", DEFAULT_DENSE_MODEL)
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as exc:  # pragma: no cover - depends on environment
@@ -241,11 +252,25 @@ class DenseEncoder:
             ) from exc
         self.model_name = name
         self._model = SentenceTransformer(name)
+        self._query_prefix, self._passage_prefix = prompt_prefixes(name)
+        self._cache: dict[str, object] = {}
 
-    def encode(self, texts: Sequence[str]) -> list[list[float]]:
-        """Embed *texts* as plain Python float lists."""
-        vectors = self._model.encode(list(texts))
-        return [[float(x) for x in row] for row in vectors]
+    def _encode(self, texts: Sequence[str]):
+        import numpy
+
+        missing = [t for t in dict.fromkeys(texts) if t not in self._cache]
+        if missing:
+            vectors = self._model.encode(missing, normalize_embeddings=True)
+            self._cache.update(zip(missing, vectors))
+        return numpy.stack([self._cache[text] for text in texts])
+
+    def encode_passages(self, texts: Sequence[str]):
+        """Unit-length vectors for corpus chunks, one row per text."""
+        return self._encode([self._passage_prefix + text for text in texts])
+
+    def encode_queries(self, texts: Sequence[str]):
+        """Unit-length vectors for questions, one row per text."""
+        return self._encode([self._query_prefix + text for text in texts])
 
 
 # --------------------------------------------------------------------------
@@ -293,15 +318,31 @@ class Retriever:
         for chunk in self.chunks:
             self._doc_chunks.setdefault(chunk.doc_id, []).append(chunk.chunk_id)
 
-        self.word_index: BM25Index = index_word_tokens(chunk_texts)
-        self.gram_index: BM25Index = index_char_grams(chunk_texts, n=gram_n)
+        self._chunk_texts = chunk_texts
 
         self._dense = dense_encoder
-        self._dense_vectors: list[list[float]] | None = None
+        self._dense_vectors = None
         if self._dense is not None:
-            # encode in self.chunks order: _component() zips this list with
-            # self.chunks, so the two must line up index for index.
-            self._dense_vectors = self._dense.encode([c.text for c in self.chunks])
+            # encode in self.chunks order: _score_component() zips these rows
+            # with self.chunks, so the two must line up index for index.
+            self._dense_vectors = self._dense.encode_passages(
+                [chunk.text for chunk in self.chunks]
+            )
+        # Component scores of the latest query only, so that comparing several
+        # strategies on one question scores each index once.
+        self._latest: tuple[str, dict[str, tuple[dict[str, float], dict[str, str]]]] = (
+            "", {}
+        )
+
+    @cached_property
+    def word_index(self) -> BM25Index:
+        """Word-token BM25 over the chunks, built on first use."""
+        return index_word_tokens(self._chunk_texts)
+
+    @cached_property
+    def gram_index(self) -> BM25Index:
+        """Character n-gram BM25 over the chunks, built on first use."""
+        return index_char_grams(self._chunk_texts, n=self.gram_n)
 
     # -- component scores ---------------------------------------------
     @staticmethod
@@ -319,7 +360,17 @@ class Retriever:
         return docs, best
 
     def _component(self, name: str, query: str) -> tuple[dict[str, float], dict[str, str]]:
-        """Score + best-chunk maps for a single named component."""
+        """Score + best-chunk maps for a component, reused within one query."""
+        if self._latest[0] != query:
+            self._latest = (query, {})
+        scored = self._latest[1]
+        if name not in scored:
+            scored[name] = self._score_component(name, query)
+        return scored[name]
+
+    def _score_component(
+        self, name: str, query: str
+    ) -> tuple[dict[str, float], dict[str, str]]:
         if name == "bm25":
             return self._rollup(self.word_index.score(tokenize(query)), self._chunk_to_doc)
         if name == "char-gram":
@@ -330,10 +381,10 @@ class Retriever:
                 raise MissingDependencyError(
                     "sentence-transformers", "dense retrieval"
                 )
-            query_vec = self._dense.encode([query])[0]
+            similarities = self._dense_vectors @ self._dense.encode_queries([query])[0]
             chunk_scores = {
-                chunk.chunk_id: cosine(query_vec, vector)
-                for chunk, vector in zip(self.chunks, self._dense_vectors)
+                chunk.chunk_id: float(similarity)
+                for chunk, similarity in zip(self.chunks, similarities)
             }
             return self._rollup(chunk_scores, self._chunk_to_doc)
         raise ValueError(f"unknown component {name!r}")  # pragma: no cover
@@ -353,8 +404,13 @@ class Retriever:
             for name in self.strategy.components
         }
 
-    def search(self, query: str, top_k: int = 5) -> list[ScoredDoc]:
+    def search(
+        self, query: str, top_k: int = 5, *, strategy: "str | Strategy | None" = None
+    ) -> list[ScoredDoc]:
         """Rank the corpus for *query* and return the top *top_k* documents.
+
+        *strategy* overrides the retriever's own strategy for this call, so one
+        set of indexes can serve a whole comparison.
 
         Zero-score documents are omitted: a strategy that found no evidence
         reports "no match" instead of inventing an ordering.
@@ -364,7 +420,8 @@ class Retriever:
 
         maps: list[dict[str, float]] = []
         best: dict[str, str] = {}
-        for name in self.strategy.components:
+        active = self.strategy if strategy is None else Strategy.parse(strategy)
+        for name in active.components:
             scores, best_chunks = self._component(name, query)
             maps.append(scores)
             # _rollup returns the same keys in both maps; the first component

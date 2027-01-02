@@ -1,4 +1,4 @@
-"""Build a reproducible IndicQA subset for ``rageval`` (standard library only).
+"""Build a reproducible IndicQA corpus for ``rageval`` (standard library only).
 
 IndicQA (AI4Bharat) is a SQuAD-format extractive QA dataset in eleven Indic
 languages, released under CC BY 4.0. This module turns a language file into the
@@ -10,8 +10,8 @@ two artifacts the harness already understands:
 
 Nothing here is specific to IndicQA's content: the SQuAD layout is parsed
 directly, so a newer dump of the same dataset can be swapped in without code
-changes. Questions are kept in file order and truncated with ``--limit``, which
-keeps document ids stable across runs.
+changes. Questions are kept in file order, so ``--limit`` takes the first questions of
+each language and document ids stay stable across runs.
 
 Attribution and the source file hashes are written to ``SOURCE.md`` next to the
 corpus, because CC BY 4.0 requires attribution when the derived text is
@@ -151,7 +151,7 @@ def write_dataset(
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
     lines = [
-        "# IndicQA subset",
+        "# IndicQA corpus",
         "",
         "Derived from [IndicQA](https://huggingface.co/datasets/ai4bharat/IndicQA)",
         "by AI4Bharat, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).",
@@ -174,7 +174,7 @@ def fetch_indicqa(
     out_dir: str | Path,
     *,
     langs: Sequence[str] = ("hi", "mr"),
-    limit: int | None = 40,
+    limit: int | None = None,
     timeout: float = 60.0,
     base_url: str = BASE_URL,
 ) -> tuple[int, int]:
